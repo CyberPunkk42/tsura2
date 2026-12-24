@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_turbohud.html" import head, picture with context %}
+{% from "_turbohud.html" import channel, head, picture with context %}
 {% block title %}TSURA | TurboHUD gallery{% endblock %}
 {% block content %}
 <div class="turbohud">
@@ -116,6 +116,7 @@
     </div>
 </section>
 
+<p>Want to see it in motion? TurboHUD is in my race streams: {{ channel("youtube", "https://www.youtube.com/@cyberpunk_42/streams", "CyberPunkk42") }}</p>
 <p>Want to know what each part of the HUD shows? See all <a class="turbohud-link" href="{{ url_for('main.turbohud_sections') }}">sections</a>.</p>
 </div>
 {% endblock %}

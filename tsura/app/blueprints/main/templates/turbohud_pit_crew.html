@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_turbohud.html" import head, picture with context %}
+{% from "_turbohud.html" import channel, head, picture with context %}
 {% block title %}TSURA | TurboHUD contributors{% endblock %}
 {% block content %}
 {% macro flag(code, country) %}<span class="fi fi-{{ code }}" role="img" aria-label="{{ country }}" title="{{ country }}"></span>{% endmacro %}
@@ -15,8 +15,7 @@
     <p>TurboHUD would not be what it is today without the people on this page. They used it, tested it, told me what
     they thought of it, and kept coming back with ideas.</p>
     <p>Thank you, all of you. TurboHUD is a good part yours too.</p>
-    <p><span class="turbohud-signed">CyberPunkk42</span>
-    <a class="turbohud-channel turbohud-youtube" href="https://www.youtube.com/@cyberpunk_42/streams" target="_blank" rel="noopener" aria-label="CyberPunkk42 on YouTube">YouTube</a></p>
+    <p class="turbohud-signed">CyberPunkk42</p>
 </section>
 
 <section class="mb-5" aria-labelledby="crew">
@@ -82,7 +81,7 @@
             ("Whiplash", [("ba", "Bosnia and Herzegovina")], none),
         ] %}
         <li>{% for code, country in countries %}{{ flag(code, country) }} {% endfor %}{{ name }}
-            {% if twitch %}<a class="turbohud-channel turbohud-twitch" href="https://www.twitch.tv/{{ twitch }}" target="_blank" rel="noopener" aria-label="{{ name }} on Twitch">Twitch</a>{% endif %}</li>
+            {% if twitch %}{{ channel("twitch", "https://www.twitch.tv/" ~ twitch, name) }}{% endif %}</li>
         {% endfor %}
     </ul>
     <p>And to everyone else who joined in during an event or a stream: thank you too. You know who you are.</p>
