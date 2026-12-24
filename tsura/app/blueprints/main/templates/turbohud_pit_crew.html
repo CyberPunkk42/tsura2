@@ -2,6 +2,12 @@
 {% from "_turbohud.html" import head, picture with context %}
 {% block title %}TSURA | TurboHUD contributors{% endblock %}
 {% block content %}
+{% macro flag(code, country) %}<span class="fi fi-{{ code }}" role="img" aria-label="{{ country }}" title="{{ country }}"></span>{% endmacro %}
+{% macro traits(words) %}
+<ul class="turbohud-traits">{% for word in words %}<li>{{ word }}</li>{% endfor %}</ul>
+{% endmacro %}
+{# A picture of the collage, as wide in its row as its shape (width / height) asks for #}
+{% macro tile(file, name, shape) %}<div style="flex: {{ shape }} 1 0">{{ picture(file, name) }}</div>{% endmacro %}
 <div class="turbohud">
 {{ head("Contributors", "One person builds TurboHUD, but nobody wins without a pit crew. This is mine.") }}
 
@@ -14,36 +20,52 @@
 
 <section class="mb-5" aria-labelledby="crew">
     <h2 id="crew">The pit crew</h2>
-    <div class="turbohud-crew">
-        <article>
-            <h3>Juanen</h3>
-            <p class="turbohud-role">Chief Mac Tester &amp; Night Shift</p>
+    <article class="turbohud-member">
+        <h3>Juanen {{ flag("es", "Spain") }}</h3>
+        <p class="turbohud-role">Chief Mac Tester &amp; Night Shift</p>
+        {{ traits(["Passionate", "Honest", "Direct", "Full of ideas"]) }}
+        <div class="turbohud-story">
             <p>If TurboHUD feels at home on a Mac, that is largely thanks to Juanen. He has tested it on macOS since the early
-            versions and always came back with honest feedback, design ideas and suggestions.</p>
-            <p>And he didn't look at the clock. Even after midnight he was still there, testing and thinking about what could be
-            better. You can't ask for more than that.</p>
-            <div class="turbohud-look">
-                <h4>Look for it in TurboHUD</h4>
-                <p>The <strong>Standings</strong> run lighter and keep the size you give them. His logs and reports from the
-                Mac helped get them there.</p>
-                {{ picture("sections/standings", "The Standings in the Turbo style") }}
+            versions, and he tells you straight what works and what doesn't. That is exactly what a project like this needs.</p>
+            <p>Then there are the ideas. Design, new features, small details: he always had another one. Even after midnight he
+            was still there, testing and thinking about what could be better. You can't ask for more than that.</p>
+        </div>
+        <h4>One picture wouldn't do</h4>
+        <p class="turbohud-muted">His feedback, reports and ideas went into the HUD as a whole, so here is a whole wall of it.</p>
+        <div class="turbohud-collage">
+            {{ tile("sections/standings", "Standings", 0.86) }}
+            <div class="turbohud-rows">
+                <div>{{ tile("dials/touring", "Speed and pedals", 3.31) }}</div>
+                <div>
+                    {{ tile("sections/vehicle-status", "Vehicle status", 1.71) }}
+                    {{ tile("sections/radar", "Radar", 1) }}
+                    {{ tile("sections/track-map", "Track map", 1) }}
+                </div>
+                <div>
+                    {{ tile("sections/nearby-cars", "Nearby cars", 1.67) }}
+                    {{ tile("sections/pit-stop", "Pit stop", 0.95) }}
+                    {{ tile("sections/my-laps", "My laps", 2.01) }}
+                </div>
+                <div>
+                    {{ tile("sections/blue-flag", "Blue flag", 3.99) }}
+                    {{ tile("sections/fastest-lap", "Fastest lap", 4) }}
+                </div>
             </div>
-        </article>
-        <article>
-            <h3>Dremet</h3>
+        </div>
+    </article>
+
+    <article class="turbohud-member turbohud-beside">
+        <div>
+            <h3>Dremet {{ flag("de", "Germany") }}</h3>
             <p class="turbohud-role">Two-System Tester &amp; Track Owner</p>
+            {{ traits(["No nonsense", "Methodical", "Rational", "Spontaneous", "Down to earth"]) }}
             <p>Dremet tests on both Windows and macOS, which is worth gold when something works on one and not on the other.
-            He has given me a lot of feedback, design ideas and suggestions along the way.</p>
+            His feedback is direct and thought through, and it comes with design ideas and suggestions.</p>
             <p>He also runs tsura.org, and it was his idea to give TurboHUD a home here. Not everyone hands you the keys to a
-            part of their own site.</p>
-            <div class="turbohud-look">
-                <h4>Look for it on tsura.org</h4>
-                <p>You are looking at it. The guide, the gallery and every other page up there are here because he
-                offered the space.</p>
-                {{ picture("styles/turbo", "The whole HUD in the Turbo style") }}
-            </div>
-        </article>
-    </div>
+            part of their own site. These pages exist because he did.</p>
+        </div>
+        {{ picture("styles/turbo", "The whole HUD in the Turbo style") }}
+    </article>
 </section>
 
 <section class="mb-5" aria-labelledby="trackside">
@@ -51,8 +73,14 @@
     <p>These drivers used TurboHUD where it counts: in live events and on stream. Their feedback, their reactions in the
     moment and their ideas made it easier and nicer to use.</p>
     <ul class="turbohud-names">
-        {% for name in ["Igiava", "McVizn", "Shyguy1001", "Stealth", "Whiplash"] %}
-        <li>{{ name }}</li>
+        {% for name, countries in [
+            ("Igiava", [("ru", "Russia")]),
+            ("McVizn", [("de", "Germany")]),
+            ("Shyguy1001", [("au", "Australia")]),
+            ("Stealth", [("br", "Brazil"), ("pt", "Portugal")]),
+            ("Whiplash", [("ba", "Bosnia and Herzegovina")]),
+        ] %}
+        <li>{% for code, country in countries %}{{ flag(code, country) }} {% endfor %}{{ name }}</li>
         {% endfor %}
     </ul>
     <p>And to everyone else who joined in during an event or a stream: thank you too. You know who you are.</p>
