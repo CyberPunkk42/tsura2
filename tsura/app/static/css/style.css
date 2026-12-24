@@ -555,8 +555,9 @@ body>.container-fluid {
 .turbohud-muted { color: #c4c8d1; }
 .turbohud-shot { display: block; width: 100%; height: auto; border: 1px solid #4c4d59; border-radius: .5rem; }
 .turbohud-standings { max-width: 300px; margin: 0 auto; }
-.turbohud-card { height: 100%; padding: 1.1rem 1.25rem; border: 1px solid #4c4d59; border-radius: .5rem; background: #20222d; }
-.turbohud-card ol { padding-left: 1.2rem; }
+.turbohud-card { padding: 1.1rem 1.25rem; border: 1px solid #4c4d59; border-radius: .5rem; background: #20222d; }
+.turbohud-card ol, .turbohud-card ul { padding-left: 1.3rem; }
+.turbohud-command { padding: .6rem .8rem; border-radius: .35rem; background: #15151e; white-space: pre-wrap; }
 .turbohud-details { padding: .8rem 1.1rem; border: 1px solid #4c4d59; border-radius: .5rem; }
 .turbohud-details summary { cursor: pointer; font-weight: 700; }
 .turbohud-details[open] summary { margin-bottom: .75rem; }

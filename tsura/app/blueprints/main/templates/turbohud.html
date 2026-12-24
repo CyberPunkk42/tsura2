@@ -35,35 +35,73 @@
     <h2 id="beginner-title" class="mb-4">Beginner guide</h2>
 
     <h3 class="h4">1. Install it</h3>
-    <div class="row g-3 mb-3">
-        <div class="col-lg-4"><div class="turbohud-card">
-            <h4 class="h6">Windows</h4>
-            <ol class="mb-0">
-                <li>Download the <code>windows-x64.zip</code>.</li>
-                <li>Right-click it and choose <strong>Extract All</strong>. It does not start from inside the ZIP.</li>
-                <li>Open the folder and double-click <code>TurboHUD.exe</code>.</li>
-            </ol>
-        </div></div>
-        <div class="col-lg-4"><div class="turbohud-card">
-            <h4 class="h6">macOS</h4>
-            <ol class="mb-0">
-                <li>Download the <code>macos-arm64.dmg</code> and open it.</li>
-                <li>Drag <code>TurboHUD.app</code> onto <strong>Applications</strong> and start it.</li>
-                <li>If macOS could not verify it: <strong>Done</strong>, then <strong>System Settings &gt; Privacy &amp;
-                    Security &gt; Open Anyway</strong>.</li>
-            </ol>
-        </div></div>
-        <div class="col-lg-4"><div class="turbohud-card">
-            <h4 class="h6">Linux</h4>
-            <ol class="mb-0">
-                <li>Download the <code>linux-x64.tar.gz</code>, unpack it and start <code>TurboHUD</code>.</li>
-                <li>Copy the line the install window shows.</li>
-                <li>Paste it into TSU's <strong>Launch Options</strong> in Steam. Live race data needs it.</li>
-            </ol>
-        </div></div>
+    <p>Go straight to <a class="turbohud-link" href="#windows">Windows</a>,
+        <a class="turbohud-link" href="#macos">macOS</a> or <a class="turbohud-link" href="#linux">Linux</a>. On all three,
+        the <a class="turbohud-link" href="{{ repo }}/releases/latest">latest release</a> has the download under
+        <strong>Assets</strong>.</p>
+
+    <div class="turbohud-card mb-3" id="windows">
+        <h4 class="h5">Windows</h4>
+        <ol>
+            <li>Download the file ending in <code>windows-x64.zip</code>.</li>
+            <li>Right-click it and choose <strong>Extract All</strong>. It does not start from inside the ZIP.</li>
+            <li>Open the extracted folder and double-click <code>TurboHUD.exe</code>.</li>
+            <li>In the install window, click <strong>Install</strong>, then <strong>Close</strong>.</li>
+            <li>Start TurboHUD from the Start menu.</li>
+        </ol>
+        <p class="mb-0">There is nothing to set up in Steam.</p>
     </div>
-    <p>The first start opens an install window. <strong>Install</strong> adds TurboHUD to your Start menu or app menu, and
-        can start TSU together with it. <strong>Run from here</strong> skips installing.</p>
+
+    <div class="turbohud-card mb-3" id="macos">
+        <h4 class="h5">macOS</h4>
+        <p>You need a Mac with Apple silicon (M1 or newer) and TSU running in CrossOver.</p>
+        <ol>
+            <li>Download the file ending in <code>macos-arm64.dmg</code> and open it.</li>
+            <li>Drag <strong>TurboHUD</strong> onto the <strong>Applications</strong> folder in that window.</li>
+            <li>Open Applications and double-click TurboHUD. The first time, macOS says it could not verify it, because it is
+                not signed with a paid Apple certificate. Click <strong>Done</strong>, not Move to Trash.</li>
+            <li>Open <strong>System Settings &gt; Privacy &amp; Security</strong> and scroll down to Security. Next to the
+                line about TurboHUD, click <strong>Open Anyway</strong>, enter your password and confirm.</li>
+            <li>Look for the speedometer icon in the menu bar. TurboHUD has no Dock icon.</li>
+        </ol>
+        <p>No <strong>Open Anyway</strong> button? Paste this into Terminal, press Return and start TurboHUD again:</p>
+        <pre class="turbohud-command"><code>xattr -dr com.apple.quarantine /Applications/TurboHUD.app</code></pre>
+        <ul class="mb-0">
+            <li>To hide TSU's own HUD or move its camera, TurboHUD has to press keys in TSU. Allow it under <strong>Privacy
+                &amp; Security &gt; Accessibility</strong> when macOS asks.</li>
+            <li>If TSU stutters, set the graphics of its CrossOver bottle to <strong>D3DMetal</strong> and restart TSU.</li>
+        </ul>
+    </div>
+
+    <div class="turbohud-card mb-3" id="linux">
+        <h4 class="h5">Linux</h4>
+        <p>You need TSU's native Linux version, not the Windows one through Proton, and a 64-bit system from 2022 or newer:
+            Ubuntu 22.04, Linux Mint 21, Debian 12, Fedora 36, SteamOS 3.5, Arch or newer.</p>
+        <ol>
+            <li>Download the file ending in <code>linux-x64.tar.gz</code>.</li>
+            <li>Open a terminal in the download folder, then unpack TurboHUD and start it:
+                <pre class="turbohud-command mt-2"><code>tar -xzf TurboHUD-*-linux-x64.tar.gz -C ~
+~/TurboHUD/TurboHUD</code></pre></li>
+            <li>In the install window, click <strong>Copy</strong> beside the line for Steam, then
+                <strong>Install</strong>.</li>
+            <li>In Steam, right-click Turbo Sliders Unlimited, choose <strong>Properties &gt; General</strong> and paste the
+                line into <strong>Launch Options</strong>. It looks like this:
+                <pre class="turbohud-command mt-2"><code>"/home/you/.local/share/TurboHUD/TurboHUD" --probe %command%</code></pre></li>
+            <li>Start TurboHUD from your app menu and TSU from Steam.</li>
+        </ol>
+        <p>The line in Steam is needed because Linux only lets a program read a game it started itself. It needs no
+            <code>sudo</code> and changes nothing in your system.</p>
+        <ul class="mb-0">
+            <li>To see the line again, run <code>~/.local/share/TurboHUD/TurboHUD --launch-option</code>.</li>
+            <li>GNOME shows no tray icons by itself. Add the extension <strong>AppIndicator and KStatusNotifierItem
+                Support</strong> (Ubuntu has it already).</li>
+            <li>Before you uninstall TurboHUD, clear the line in Steam. Otherwise Steam cannot start TSU.</li>
+        </ul>
+    </div>
+
+    <p><strong>Install</strong> can also start TSU together with TurboHUD, so one click opens both. <strong>Run from
+        here</strong> skips installing. To update, download the new version and install it the same way: your settings
+        stay.</p>
 
     <details class="turbohud-details mb-4">
         <summary>Windows warns about it or blocks it</summary>
