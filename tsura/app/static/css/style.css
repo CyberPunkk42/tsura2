@@ -584,6 +584,7 @@ body>.container-fluid {
 .turbohud-changes p { margin: 0; color: #c4c8d1; font-size: .95rem; }
 .turbohud-note { padding: 1.25rem 1.5rem; border-left: 3px solid #ff00c8; background: var(--hud-panel); font-size: 1.1rem; }
 .turbohud-note p:last-child { margin: 0; }
+.turbohud .turbohud-note h3 { margin: 0 0 .5rem; font-size: 1.25rem; font-weight: 700; }
 .turbohud-signed { color: var(--hud-cyan); font-family: 'Orbitron', sans-serif; font-weight: 700; }
 .turbohud-member { margin-bottom: 1.5rem; padding: 1.5rem; border: 1px solid var(--hud-line); border-top: 3px solid var(--hud-cyan); border-radius: .5rem; background: var(--hud-panel); }
 .turbohud .turbohud-member h3 { margin: 0; color: #d9ff00; font-family: 'Orbitron', sans-serif; font-size: 1.7rem; font-weight: 700; }

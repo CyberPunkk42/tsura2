@@ -6,6 +6,15 @@
 {% macro traits(words) %}
 <ul class="turbohud-traits">{% for word in words %}<li>{{ word }}</li>{% endfor %}</ul>
 {% endmacro %}
+{# People as (name, countries as (code, name), their Twitch channel or none) #}
+{% macro names(people) %}
+<ul class="turbohud-names">
+    {% for name, countries, twitch in people %}
+    <li>{% for code, country in countries %}{{ flag(code, country) }} {% endfor %}{{ name }}
+        {% if twitch %}{{ channel("twitch", "https://www.twitch.tv/" ~ twitch, name) }}{% endif %}</li>
+    {% endfor %}
+</ul>
+{% endmacro %}
 {# A picture of the collage, as wide in its row as its shape (width / height) asks for #}
 {% macro tile(file, name, shape) %}<div style="flex: {{ shape }} 1 0">{{ picture(file, name) }}</div>{% endmacro %}
 <div class="turbohud">
@@ -72,19 +81,35 @@
     <h2 id="trackside">The trackside crew</h2>
     <p>These drivers used TurboHUD where it counts: in live events and on stream. Their feedback, their reactions in the
     moment and their ideas made it easier and nicer to use.</p>
-    <ul class="turbohud-names">
-        {% for name, countries, twitch in [
-            ("Igiava", [("ru", "Russia")], "igiava"),
-            ("McVizn", [("de", "Germany")], "mcvizn"),
-            ("Shyguy1001", [("au", "Australia")], none),
-            ("Stealth", [("br", "Brazil"), ("pt", "Portugal")], none),
-            ("Whiplash", [("ba", "Bosnia and Herzegovina")], none),
-        ] %}
-        <li>{% for code, country in countries %}{{ flag(code, country) }} {% endfor %}{{ name }}
-            {% if twitch %}{{ channel("twitch", "https://www.twitch.tv/" ~ twitch, name) }}{% endif %}</li>
-        {% endfor %}
-    </ul>
+    {{ names([
+        ("Igiava", [("ru", "Russia")], "igiava"),
+        ("McVizn", [("de", "Germany")], "mcvizn"),
+        ("Shyguy1001", [("au", "Australia")], none),
+        ("Stealth", [("br", "Brazil"), ("pt", "Portugal")], none),
+        ("Whiplash", [("ba", "Bosnia and Herzegovina")], none),
+    ]) }}
+    <div class="turbohud-note mb-4">
+        <h3>They keep the races coming</h3>
+        <p><strong>Igiava</strong> and <strong>McVizn</strong>, together with <strong>Juanen</strong>, create a lot of the events in
+        Turbo Sliders Unlimited. That is a lot of work the rest of us simply get to enjoy, and it makes them a valuable
+        asset to the whole community.</p>
+    </div>
     <p>And to everyone else who joined in during an event or a stream: thank you too. You know who you are.</p>
+</section>
+
+<section class="mb-5" aria-labelledby="mentions">
+    <h2 id="mentions">Honourable mentions</h2>
+    <article class="turbohud-member">
+        <h3>Ande {{ flag("fi", "Finland") }}</h3>
+        <p class="turbohud-role">Developer of Turbo Sliders Unlimited</p>
+        <p class="mb-0">No game, no HUD. Ande made Turbo Sliders Unlimited, which made all of this possible, and gave the TurboHUD
+        project the green light. Thank you for the game, and for the trust.</p>
+    </article>
+    <p>And two more who do a lot for the community:</p>
+    {{ names([
+        ("JBence", [("hu", "Hungary")], none),
+        ("Palladean", [("de", "Germany")], none),
+    ]) }}
 </section>
 
 <section class="mb-5" aria-labelledby="join">
