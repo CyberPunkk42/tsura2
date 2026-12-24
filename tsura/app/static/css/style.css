@@ -583,7 +583,8 @@ body>.container-fluid {
 .turbohud .turbohud-changes h3 { margin: 0 0 .4rem; color: #d9ff00; font-size: 1.2rem; font-weight: 700; }
 .turbohud-changes p { margin: 0; color: #c4c8d1; font-size: .95rem; }
 .turbohud-note { padding: 1.25rem 1.5rem; border-left: 3px solid #ff00c8; background: var(--hud-panel); font-size: 1.1rem; }
-.turbohud-signed { margin: 0; color: var(--hud-cyan); font-family: 'Orbitron', sans-serif; font-weight: 700; }
+.turbohud-note p:last-child { margin: 0; }
+.turbohud-signed { color: var(--hud-cyan); font-family: 'Orbitron', sans-serif; font-weight: 700; }
 .turbohud-member { margin-bottom: 1.5rem; padding: 1.5rem; border: 1px solid var(--hud-line); border-top: 3px solid var(--hud-cyan); border-radius: .5rem; background: var(--hud-panel); }
 .turbohud .turbohud-member h3 { margin: 0; color: #d9ff00; font-family: 'Orbitron', sans-serif; font-size: 1.7rem; font-weight: 700; }
 .turbohud-member h3 .fi { margin-left: .35rem; font-size: 1.3rem; }
@@ -598,8 +599,12 @@ body>.container-fluid {
 .turbohud-collage .turbohud-zoom:hover img { border-color: var(--hud-cyan); }
 .turbohud-names { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; padding: 0; list-style: none; }
 .turbohud .turbohud-names li { margin: 0; padding: .7rem 1.3rem; border: 1px solid var(--hud-line); border-left: 3px solid var(--hud-cyan); border-radius: .5rem; background: var(--hud-panel); color: #d9ff00; font-size: 1.15rem; font-weight: 700; }
-.turbohud-twitch { margin-left: .5rem; padding: .15rem .6rem; border-radius: .35rem; background: #9146ff; color: #fff; font-size: .85rem; text-decoration: none; }
-.turbohud-twitch:hover { background: #772ce8; color: #fff; }
+.turbohud-channel { margin-left: .5rem; padding: .15rem .6rem; border-radius: .35rem; font-size: .85rem; font-weight: 700; text-decoration: none; }
+.turbohud-channel, .turbohud-channel:hover { color: #fff; }
+.turbohud-twitch { background: #9146ff; }
+.turbohud-twitch:hover { background: #772ce8; }
+.turbohud-youtube { background: #d90000; }
+.turbohud-youtube:hover { background: #b00000; }
 .turbohud-jump { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
 .turbohud-shot { display: block; width: 100%; height: auto; border-radius: .5rem; }
 .turbohud-standings { max-width: 300px; margin: 0 auto; }
