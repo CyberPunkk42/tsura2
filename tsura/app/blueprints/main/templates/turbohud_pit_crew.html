@@ -73,14 +73,15 @@
     <p>These drivers used TurboHUD where it counts: in live events and on stream. Their feedback, their reactions in the
     moment and their ideas made it easier and nicer to use.</p>
     <ul class="turbohud-names">
-        {% for name, countries in [
-            ("Igiava", [("ru", "Russia")]),
-            ("McVizn", [("de", "Germany")]),
-            ("Shyguy1001", [("au", "Australia")]),
-            ("Stealth", [("br", "Brazil"), ("pt", "Portugal")]),
-            ("Whiplash", [("ba", "Bosnia and Herzegovina")]),
+        {% for name, countries, twitch in [
+            ("Igiava", [("ru", "Russia")], "igiava"),
+            ("McVizn", [("de", "Germany")], "mcvizn"),
+            ("Shyguy1001", [("au", "Australia")], none),
+            ("Stealth", [("br", "Brazil"), ("pt", "Portugal")], none),
+            ("Whiplash", [("ba", "Bosnia and Herzegovina")], none),
         ] %}
-        <li>{% for code, country in countries %}{{ flag(code, country) }} {% endfor %}{{ name }}</li>
+        <li>{% for code, country in countries %}{{ flag(code, country) }} {% endfor %}{{ name }}
+            {% if twitch %}<a class="turbohud-twitch" href="https://www.twitch.tv/{{ twitch }}" target="_blank" rel="noopener" aria-label="{{ name }} on Twitch">Twitch</a>{% endif %}</li>
         {% endfor %}
     </ul>
     <p>And to everyone else who joined in during an event or a stream: thank you too. You know who you are.</p>
