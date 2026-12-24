@@ -582,6 +582,18 @@ body>.container-fluid {
 .turbohud .turbohud-changes li { max-width: none; margin: 0; padding: 1rem 1.25rem; border: 1px solid var(--hud-line); border-left: 3px solid var(--hud-cyan); border-radius: .5rem; background: var(--hud-panel); }
 .turbohud .turbohud-changes h3 { margin: 0 0 .4rem; color: #d9ff00; font-size: 1.2rem; font-weight: 700; }
 .turbohud-changes p { margin: 0; color: #c4c8d1; font-size: .95rem; }
+.turbohud-note { padding: 1.25rem 1.5rem; border-left: 3px solid #ff00c8; background: var(--hud-panel); font-size: 1.1rem; }
+.turbohud-signed { margin: 0; color: var(--hud-cyan); font-family: 'Orbitron', sans-serif; font-weight: 700; }
+.turbohud-crew { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 1.5rem; }
+.turbohud-crew article { display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--hud-line); border-top: 3px solid var(--hud-cyan); border-radius: .5rem; background: var(--hud-panel); }
+.turbohud .turbohud-crew h3 { margin: 0; color: #d9ff00; font-family: 'Orbitron', sans-serif; font-size: 1.7rem; font-weight: 700; }
+.turbohud-role { color: var(--hud-cyan); font-weight: 700; }
+.turbohud-look { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--hud-line); color: #c4c8d1; }
+.turbohud-look h4 { color: #fff; font-size: 1rem; font-weight: 700; }
+.turbohud-look .turbohud-zoom { display: flex; align-items: center; justify-content: center; height: 220px; }
+.turbohud-look .turbohud-zoom img { max-height: 100%; }
+.turbohud-names { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; padding: 0; list-style: none; }
+.turbohud .turbohud-names li { margin: 0; padding: .7rem 1.3rem; border: 1px solid var(--hud-line); border-left: 3px solid var(--hud-cyan); border-radius: .5rem; background: var(--hud-panel); color: #d9ff00; font-size: 1.15rem; font-weight: 700; }
 .turbohud-jump { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
 .turbohud-shot { display: block; width: 100%; height: auto; border-radius: .5rem; }
 .turbohud-standings { max-width: 300px; margin: 0 auto; }

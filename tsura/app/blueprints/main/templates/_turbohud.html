@@ -9,7 +9,7 @@
     </div>
 </header>
 <nav class="turbohud-nav mb-5" aria-label="TurboHUD">
-    {% for endpoint, label in [('main.turbohud', 'Guide'), ('main.turbohud_gallery', 'Gallery'), ('main.turbohud_sections', 'Sections'), ('main.turbohud_changelog', 'Changelog')] %}
+    {% for endpoint, label in [('main.turbohud', 'Guide'), ('main.turbohud_gallery', 'Gallery'), ('main.turbohud_sections', 'Sections'), ('main.turbohud_changelog', 'Changelog'), ('main.turbohud_pit_crew', 'Pit Crew')] %}
     <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} class="is-active" aria-current="page"{% endif %}>{{ label }}</a>
     {% endfor %}
 </nav>

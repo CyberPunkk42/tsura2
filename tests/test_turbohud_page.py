@@ -21,7 +21,7 @@ class TurboHudPageTests(unittest.TestCase):
             self.client = create_app().test_client()
 
     def test_pages_links_and_pictures(self):
-        for page in ("/turbohud", "/turbohud/gallery", "/turbohud/sections"):
+        for page in ("/turbohud", "/turbohud/gallery", "/turbohud/sections", "/turbohud/pit-crew"):
             with self.subTest(page=page):
                 response = self.client.get(page)
                 self.assertEqual(response.status_code, 200)

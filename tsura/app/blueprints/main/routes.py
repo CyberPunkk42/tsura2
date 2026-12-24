@@ -783,6 +783,12 @@ def turbohud_changelog():
     return render_template("turbohud_changelog.html", releases=releases)
 
 
+@main_bp.route("/turbohud/pit-crew")
+def turbohud_pit_crew():
+    """The people who helped make TurboHUD (static page)."""
+    return render_template("turbohud_pit_crew.html")
+
+
 @main_bp.route("/elo-heats")
 def elo_heats():
     """Tripleheat ELO leaderboard (drivers with >= 3 races)."""
