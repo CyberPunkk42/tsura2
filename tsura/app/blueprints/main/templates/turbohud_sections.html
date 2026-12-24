@@ -4,66 +4,110 @@
 {% block content %}
 {% set groups = [
     ("Timing", "timing", "Racing", [
-        ("Standings", "Every driver in race order, with gaps, tires, laps, pit stops and penalties. You choose the columns."),
-        ("Race progress", "Your lap, your place and the time left."),
-        ("Current lap", "The lap you are driving. After the line it shows the finished lap for a moment."),
-        ("My laps", "Your last and best lap, with a bar for each sector."),
-        ("Delta to best", "How far you are ahead of or behind your best lap, live."),
-        ("Delta bar", "The same as a bar: green while you gain, red while you lose."),
+        ("Standings", "Every driver in race order, with gaps, tires, laps, pit stops and penalties. You choose the columns.",
+         "Lap times are purple for the fastest of all, green for a driver's own best and yellow when slower. <kbd>Ctrl+Shift+S</kbd> switches to a narrow list while you drive."),
+        ("Race progress", "Your lap, your place and the time left.",
+         "It tells you when the leader starts a new lap and when the final lap begins. Most styles also show this on top of the Standings, so you may not need both."),
+        ("Current lap", "The lap you are driving. After the line it shows the finished lap for a moment.",
+         "Purple is the fastest lap of the race, green your own best and yellow slower. After 6 seconds it counts your new lap in white again."),
+        ("My laps", "Your last and best lap, with a bar for each sector.",
+         "The sector bars are purple, green or yellow like the lap times, so you see where you gained or lost. Drag the box wider for longer bars."),
+        ("Delta to best", "How far you are ahead of or behind your best lap, live.",
+         "Green with a minus is faster, red with a plus is slower. It keeps counting between checkpoints."),
+        ("Delta bar", "The same as a bar: green while you gain, red while you lose.",
+         "It grows to the right when you are ahead of your best lap and to the left when you are behind. Easy to read without taking your eyes off the road."),
     ]),
     ("Car", "car", "Racing", [
-        ("Speed and pedals", "Speed, throttle and brake. Gear, rev lights and steering are optional."),
-        ("Vehicle status", "Fuel, tires and health in one box."),
-        ("Fuel", "Fuel left and how many laps it lasts."),
-        ("Fuel to finish", "Laps of fuel to spare. Red means you need to pit."),
-        ("Tire wear", "How much tire is left and for how many laps."),
-        ("Health", "The state of your car, and when damage slows you down."),
-        ("Pit stop", "The seconds until fuel, tires and repairs are done."),
-        ("Slipstream", "How much draft you get, and who is drafting you."),
-        ("Pedal graph", "Your throttle and brake over the last 10 seconds."),
+        ("Speed and pedals", "Speed, throttle and brake. Gear, rev lights and steering are optional.",
+         "The bars follow your controller's triggers smoothly where TurboHUD can read it. In Turbo you can choose from five speedometers."),
+        ("Vehicle status", "Fuel, tires and health in one box.",
+         "Use it in place of the separate Fuel, Fuel to finish, Tire wear and Health sections. Only the rows the event uses are shown, and <strong>Shows</strong> lets you pick them."),
+        ("Fuel", "Fuel left and how many laps it lasts.",
+         "It also shows how much you saved or burnt compared with your usual lap. The bar turns red when the fuel will not last to the finish."),
+        ("Fuel to finish", "Laps of fuel to spare. Red means you need to pit.",
+         "It works from your last few normal laps, so it appears after your first one. Slow laps and laps through the pits do not count."),
+        ("Tire wear", "How much tire is left and for how many laps.",
+         "It only shows in events with tire wear. During a tire change it counts down the seconds left."),
+        ("Health", "The state of your car, and when damage slows you down.",
+         "Yellow means the damage costs you grip, red means it slows the car. It only shows in events with damage."),
+        ("Pit stop", "The seconds until fuel, tires and repairs are done.",
+         "It appears by itself as you enter the pit lane and tells you when the fuel is enough to finish. To pick another tire compound, steer left or right while you stand in your box."),
+        ("Slipstream", "How much draft you get, and who is drafting you.",
+         "More draft gives you speed on the straights but takes grip in the corners. At the start of a race it shows the event's own draft settings."),
+        ("Pedal graph", "Your throttle and brake over the last 10 seconds.",
+         "The throttle is a green line and the brake a red dashed one. Good for seeing where you lift and whether you brake and accelerate at the same time."),
     ]),
     ("Race", "race", "Racing", [
-        ("Nearby cars", "The cars around you on the track, with live gaps."),
-        ("Radar", "Cars beside you or close by. Red means alongside."),
-        ("Track map", "The track from above, with you and the cars near you."),
-        ("Lap line", "The lap as a line, with every car on it."),
-        ("Session points", "Where you stand in a cup if the race ended now."),
-        ("Blue flag", "A faster car is about to lap you. Let it by."),
-        ("Yellow flag", "An incident ahead: who, where and what happened."),
-        ("Penalties", "Shortcut and jump start penalties, with the seconds left."),
-        ("Race leader", "A banner for a new leader, the final lap and the winner."),
-        ("Fastest lap", "A banner when someone sets the fastest lap."),
+        ("Nearby cars", "The cars around you on the track, with live gaps.",
+         "Orange names are a lap ahead, so let them by. Blue names are a lap behind. Show only the cars right next to you, or three ahead and three behind."),
+        ("Radar", "Cars beside you or close by. Red means alongside.",
+         "It fades in when a car gets close and goes away again after. Yellow means a car is closing in, and the blue cone is a slipstream. You can also have it in the outside cameras."),
+        ("Track map", "The track from above, with you and the cars near you.",
+         "TurboHUD learns a new track by itself during the first clean laps and remembers it. You are the white ring, the leader is gold. Got it wrong? Press <strong>Relearn map</strong>."),
+        ("Lap line", "The lap as a line, with every car on it.",
+         "You are the large yellow dot and the leader is purple. It works from the first lap, also on a track TurboHUD has not learnt yet."),
+        ("Session points", "Where you stand in a cup if the race ended now.",
+         "It uses the host's own points table and shows the leader, you and the drivers just above and below. An option lists everyone. Only for sessions with several events and points."),
+        ("Blue flag", "A faster car is about to lap you. Let it by.",
+         "It fades in when the car is within 2 seconds and shows its place and driver. It stays away in ghost races, where cars cannot touch."),
+        ("Yellow flag", "An incident ahead: who, where and what happened.",
+         "It covers your sector and the next one. It warns you separately when a car is stopped or going the wrong way just ahead of you."),
+        ("Penalties", "Shortcut and jump start penalties, with the seconds left.",
+         "A bar drains until TSU gives you full speed back. A jump start means you touched the throttle while the lights were still red."),
+        ("Race leader", "A banner for a new leader, the final lap and the winner.",
+         "A new leader is only shown after holding the lead for 5 seconds. The winner gets a waving checkered flag."),
+        ("Fastest lap", "A banner when someone sets the fastest lap.",
+         "It shows the driver and the time for 6 seconds. The first laps do not count, as every one of them would be the fastest."),
     ]),
     ("While watching", "watching", "Racing", [
-        ("Battle", "Two cars fighting for a place, while you spectate or watch a replay."),
-        ("Watched driver", "Who the camera follows, with their place."),
+        ("Battle", "Two cars fighting for a place, while you spectate or watch a replay.",
+         "It appears when a car closes in on the one ahead, or when three or more run close together. In the two Broadcast styles and Turbo it can show the gap live."),
+        ("Watched driver", "Who the camera follows, with their place.",
+         "The name stays for as long as the camera follows that driver, which is handy for streams. You can also have it fade out after a few seconds."),
     ]),
     ("Team and arena events", "arena", "Teams & Arena", [
-        ("Arena standings", "Standings made for arena events, with their own place and look."),
-        ("Teams", "Who plays with whom, with each player's goals or flags."),
-        ("Soccer score", "The score, the time left and who scored."),
-        ("Pitch map", "The whole pitch from above, with every car and the ball."),
-        ("Pitch close-up", "The pitch around your car, and where the ball is."),
-        ("Team score", "Capture the flag: each team's score, the round and the time left."),
-        ("Flag alerts", "Capture the flag: a flag taken, dropped or brought home."),
-        ("King of the hill", "Who is on the hill, and everyone's time on it."),
-        ("Sumo", "Who is still in, and who was just pushed out."),
-        ("Deathmatch", "Every car's health and wrecks."),
-        ("Tag", "Who is it, and who is still free."),
-        ("Arena watched driver", "The name of the driver the camera follows."),
+        ("Arena standings", "Standings made for arena events, with their own place and look.",
+         "It takes the place of the normal Standings in Soccer, Sumo and the other arena events. Changing one never changes the other."),
+        ("Teams", "Who plays with whom, with each player's goals or flags.",
+         "Your own row is lit. The teams can stand side by side or one under another."),
+        ("Soccer score", "The score, the time left and who scored.",
+         "Goals are called out with the scorer, the assist and the speed of the shot. So are the kickoff, saves, clears, hat-tricks and extra time."),
+        ("Pitch map", "The whole pitch from above, with every car and the ball.",
+         "Choose between grass, a dark box or only the lines, upright or lying. It turns see-through when a car or the ball is under it."),
+        ("Pitch close-up", "The pitch around your car, and where the ball is.",
+         "It turns with your car, so ahead is always up. When the ball or the goal is out of view, a marker at the edge points to it."),
+        ("Team score", "Capture the flag: each team's score, the round and the time left.",
+         "It also shows how many of each team's flags are taken, and how many round wins it takes to win."),
+        ("Flag alerts", "Capture the flag: a flag taken, dropped or brought home.",
+         "A banner says whose flag it was and who did it. It goes after 4 seconds."),
+        ("King of the hill", "Who is on the hill, and everyone's time on it.",
+         "Drivers on the hill are yellow. On tracks with several hills it counts down until the hill moves."),
+        ("Sumo", "Who is still in, and who was just pushed out.",
+         "It names who did the pushing, and counts how many others each driver has pushed out."),
+        ("Deathmatch", "Every car's health and wrecks.",
+         "It also calls out who was just wrecked and by whom. With teams you see how many of each are still in."),
+        ("Tag", "Who is it, and who is still free.",
+         "Those who are it are yellow. It also calls out who was just tagged and by whom."),
+        ("Arena watched driver", "The name of the driver the camera follows.",
+         "Like Watched driver, but for Soccer, Sumo and the other arena events, with its own place and style."),
     ]),
     ("Rockets and boosters", "rockets", "Teams & Arena", [
-        ("Rockets panel", "When you can boost or shoot next, and how many are left."),
-        ("Rockets dial", "The same as a ring, to put beside your speed."),
-        ("Rockets rack", "The same with a rocket for each one left."),
-        ("Rockets bar", "The same as a thin bar, to put close to your car."),
+        ("Rockets panel", "When you can boost or shoot next, and how many are left.",
+         "Green means ready, yellow loading and red empty. All four rocket sections show the same, so pick the look you like."),
+        ("Rockets dial", "The same as a ring, to put beside your speed.",
+         "The seconds count down inside the ring, and a rocket appears once it is ready."),
+        ("Rockets rack", "The same with a rocket for each one left.",
+         "Used ones turn faint and the next one fills up as it loads."),
+        ("Rockets bar", "The same as a thin bar, to put close to your car.",
+         "It has no box behind it, so it hides very little of the game."),
     ]),
     ("Clock", "clock", "Racing", [
-        ("Clock", "Your computer's time, as numbers or a round clock."),
+        ("Clock", "Your computer's time, as numbers or a round clock.",
+         "It also shows outside a race, as soon as TSU is running. Turn on <strong>Analogue</strong> for the round clock."),
     ]),
 ] %}
 <div class="turbohud">
-{{ head("Sections", "Every part of the HUD in a few words. Use the ones you like and leave the rest off.") }}
+{{ head("Sections", "Every part of the HUD, briefly explained. Use the ones you like and leave the rest off.") }}
 
 <p>To switch a section on or off, press <kbd>Ctrl+Shift+L</kbd> and open the page named under each heading. All pictures
     here use the Turbo style; the other five are in the
@@ -77,10 +121,14 @@
     <h2 id="{{ id }}-title">{{ title }}</h2>
     <p class="turbohud-muted">On the <strong>{{ page }}</strong> page</p>
     <div class="turbohud-grid turbohud-sections">
-        {% for name, text in sections %}
+        {% for name, text, more in sections %}
         <figure>
             {{ picture("sections/" ~ name|lower|replace(" ", "-"), name ~ " in the Turbo style") }}
-            <figcaption><h3>{{ name }}</h3>{{ text }}</figcaption>
+            <figcaption>
+                <h3>{{ name }}</h3>
+                <p class="turbohud-what">{{ text }}</p>
+                <p>{{ more|safe }}</p>
+            </figcaption>
         </figure>
         {% endfor %}
     </div>

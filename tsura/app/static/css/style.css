@@ -576,6 +576,10 @@ body>.container-fluid {
 .turbohud-sections .turbohud-zoom { display: flex; align-items: center; justify-content: center; height: 210px; padding: .75rem; border: 1px solid var(--hud-line); border-radius: .5rem; background: var(--hud-panel); }
 .turbohud-sections .turbohud-zoom:hover { border-color: var(--hud-cyan); }
 .turbohud-sections .turbohud-zoom img { max-height: 100%; }
+.turbohud-sections figcaption p { margin: 0; }
+.turbohud-sections figcaption .turbohud-what { margin-bottom: .35rem; color: #fff; }
+.turbohud-changes { margin: 0; padding: 0; list-style: none; }
+.turbohud-changes li + li { margin-top: .85rem; }
 .turbohud-jump { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
 .turbohud-shot { display: block; width: 100%; height: auto; border-radius: .5rem; }
 .turbohud-standings { max-width: 300px; margin: 0 auto; }

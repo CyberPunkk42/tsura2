@@ -34,6 +34,13 @@ class TurboHudPageTests(unittest.TestCase):
                     with self.client.get(file) as found:
                         self.assertEqual(found.status_code, 200, file)
 
+    def test_changelog_has_the_newest_release_on_top(self):
+        html = self.client.get("/turbohud/changelog").get_data(as_text=True)
+        versions = re.findall(r"(?:<h2[^>]*>|<summary>)(\d[\d.]+)", html)
+        numbers = [tuple(map(int, version.split("."))) for version in versions]
+        self.assertGreater(len(numbers), 1)
+        self.assertEqual(numbers, sorted(numbers, reverse=True))
+
     def test_guide_leads_to_the_download(self):
         html = self.client.get("/turbohud").get_data(as_text=True)
         self.assertIn("https://github.com/CyberPunkk42/TurboHUD/releases/latest", html)

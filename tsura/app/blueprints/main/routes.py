@@ -774,6 +774,15 @@ def turbohud_sections():
     return render_template("turbohud_sections.html")
 
 
+@main_bp.route("/turbohud/changelog")
+def turbohud_changelog():
+    """TurboHUD's releases, newest first (turbohud_releases.json, no database)."""
+    path = os.path.join(os.path.dirname(__file__), "turbohud_releases.json")
+    with open(path, encoding="utf-8") as file:
+        releases = json.load(file)
+    return render_template("turbohud_changelog.html", releases=releases)
+
+
 @main_bp.route("/elo-heats")
 def elo_heats():
     """Tripleheat ELO leaderboard (drivers with >= 3 races)."""

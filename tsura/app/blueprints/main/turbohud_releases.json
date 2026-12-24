@@ -1,0 +1,308 @@
+[
+  {
+    "version": "2026.12.24.3",
+    "date": "December 24, 2026",
+    "changes": [
+      {
+        "title": "Soccer",
+        "text": "The score with scorers, assists and shot speed, and call-outs for the kickoff, goals, saves, clears, hat-tricks and extra time. Also a pitch map with every car and the ball, a close-up of the pitch around you, and an arrow to the ball when it is out of view."
+      },
+      {
+        "title": "Sections for the arena events",
+        "text": "Sumo, Deathmatch, Tag, King of the hill, capture the flag (team score and flag alerts), Rockets and Teams, all on the new Teams & Arena page. Most are off at first, so turn on the ones you want."
+      },
+      {
+        "title": "Arena standings",
+        "text": "Arena events have their own standings, with their own place, look and columns."
+      },
+      {
+        "title": "Team colours",
+        "text": "In team events the Standings are split by team, in TSU's own team colours."
+      },
+      {
+        "title": "Names above the cars",
+        "text": "Each driver's place and name above their car, or the three-letter code, while TSU's own HUD stays hidden. A key (Windows) or a controller button turns them on and off. Windows and the Mac, off at first."
+      },
+      {
+        "title": "As many layouts as you like",
+        "text": "Presets are now called layouts, with no limit of ten. Give each a name, a key and a camera, and put them in your own order. Your old ones stay."
+      },
+      {
+        "title": "A layout for each kind of event",
+        "text": "One for driving and one for watching, loaded by itself. Name a layout Soccer and it loads for Soccer."
+      },
+      {
+        "title": "Switch layouts with your controller",
+        "text": "Tick the ones you want as Reachable and pick two buttons. TSU gets the press too, so pick buttons that do nothing in the game."
+      },
+      {
+        "title": "A window that folds",
+        "text": "Drag TurboHUD's window narrower and its pages turn into a list. The pages are also tidier, with every colour in one place and a Save button at the bottom."
+      },
+      {
+        "title": "Rumble when cars touch",
+        "text": "Light for a brush, strong for a crash, and in Soccer for goals and touches of the ball. With the controller rumble on, Windows and the Mac."
+      },
+      {
+        "title": "More precise radar",
+        "text": "On Windows it shows each car exactly where the game draws it, and a car touching yours gets an orange outline."
+      },
+      {
+        "title": "Better auto director",
+        "text": "Calmer in arena events, near the ball in Soccer, and the black screen covers every long move of the camera."
+      },
+      {
+        "title": "Tint for every section",
+        "text": "Make the background of any section lighter, darker or clear."
+      },
+      {
+        "title": "On the Mac",
+        "text": "Sections and the window should follow the mouse again in move mode, and the extra buttons of the 8BitDo Ultimate 2 work."
+      },
+      {
+        "title": "Lighter and tidier",
+        "text": "The Standings are drawn in about half the time, no text lies over other text, and many smaller fixes."
+      }
+    ]
+  },
+  {
+    "version": "2026.12.20",
+    "date": "December 20, 2026",
+    "changes": [
+      {
+        "title": "Gap to the car ahead",
+        "text": "The Standings now show each driver's gap to the car ahead. A Leader row on top shows your own gap to the leader."
+      },
+      {
+        "title": "Smooth narrow view",
+        "text": "The Standings glide into their narrow view and back."
+      },
+      {
+        "title": "Controller button on the Mac",
+        "text": "You can now switch the Standings to their narrow view with a controller button on the Mac too."
+      },
+      {
+        "title": "Smooth bars on the Mac",
+        "text": "The pedal and steering bars now follow your controller smoothly on the Mac too."
+      },
+      {
+        "title": "Choose your monitor",
+        "text": "If the HUD shows up on the wrong monitor, pick the right one on the Layouts page. The whole HUD and all your presets move there, fitted to its size."
+      },
+      {
+        "title": "Controller rumble",
+        "text": "Your controller can now rumble, finely on curbs and strongly on terrain. Turn it on on the Race page, set how strong it is and press Try it to feel it. It is made for Xbox, PlayStation, Switch Pro and Steam controllers. So far only the Steam Controller and, on the Mac, the 8BitDo Ultimate 2 Wireless by Bluetooth have been tested. Off at first."
+      },
+      {
+        "title": "Your own keys in TSU",
+        "text": "If you changed your keys in TSU, TurboHUD now finds them by itself, on Windows and the Mac. This goes for the auto director, the camera for watching and hiding TSU's own HUD."
+      },
+      {
+        "title": "Short hints",
+        "text": "The hint about TSU's own HUD now names the key you use for it."
+      },
+      {
+        "title": "No blue flag in ghost races",
+        "text": "When cars cannot touch each other, the blue flag stays away."
+      }
+    ]
+  },
+  {
+    "version": "2026.12.19.7",
+    "date": "December 19, 2026",
+    "changes": [
+      {
+        "title": "New HUD style, Turbo",
+        "text": "A sixth style for every section: dark cards with cut corners, wide slanted numbers and bold banners. Each section can have its own colours."
+      },
+      {
+        "title": "Five speedometers",
+        "text": "Turbo comes with Touring, Formula, Rally, Hypercar and Virtual, in ready-made colours or your own."
+      },
+      {
+        "title": "Pit stop section",
+        "text": "Shows your car from above, the time left for fuel, tires and repairs, and which tire compound is picked. Off at first."
+      },
+      {
+        "title": "Pedal graph",
+        "text": "A new section with your throttle and brake over the last seconds. Off at first."
+      },
+      {
+        "title": "Lap line",
+        "text": "A new section with every car's place on the lap, from start to finish. Off at first."
+      },
+      {
+        "title": "Final lap",
+        "text": "The Race leader banner now tells you when the final lap begins."
+      },
+      {
+        "title": "Blue flag",
+        "text": "It now says who is about to lap you, and their place."
+      },
+      {
+        "title": "Nearby cars",
+        "text": "Can show each car's fuel and tire wear, and no longer has an empty box above the first car."
+      },
+      {
+        "title": "Truer fuel and tires",
+        "text": "The laps left no longer get thrown off by the first lap, slow laps and pit stops. Tire letters now always match the compound."
+      },
+      {
+        "title": "Camera for watching",
+        "text": "TurboHUD picks TSU's camera for you when you spectate or open a replay, on Windows and the Mac. It is Shift+5 at first. Choose another on the Race page, or Clear to leave the camera alone."
+      },
+      {
+        "title": "Auto director",
+        "text": "It moves on quickly from a car it cannot reach."
+      },
+      {
+        "title": "Controller button",
+        "text": "Switch the Standings to their narrow view with a button on your controller, on Windows and Linux."
+      },
+      {
+        "title": "Steam Controller",
+        "text": "On Windows, its stick and triggers now move the steering and pedal bars smoothly."
+      },
+      {
+        "title": "Short hints",
+        "text": "A short line tells you how to hide TSU's own HUD, or how to turn on the auto director. You can switch the hints off."
+      },
+      {
+        "title": "Race progress",
+        "text": "It now always shows when it is switched on, also next to the Standings. Switch it off if you do not want both."
+      },
+      {
+        "title": "My laps",
+        "text": "The box gets shorter when you turn the sector bars off."
+      },
+      {
+        "title": "Fixes",
+        "text": "Banners you made wider fade properly, the track map follows the tint strength, nothing is cut off in the move mode window, and the Mac no longer draws a shadow round the sections."
+      }
+    ]
+  },
+  {
+    "version": "2026.12.12.3",
+    "date": "December 12, 2026",
+    "changes": [
+      {
+        "title": "HUD styles",
+        "text": "Pick Classic, Broadcast, Cockpit, Minimal or Broadcast Pro for the whole HUD or for each section, and mix them. Each style keeps its own layout, and comes with ready-made colour palettes."
+      },
+      {
+        "title": "Cockpit dial",
+        "text": "The speed sits in a ring that fills with the revs, and the brake and throttle are now arcs inside it, like on an F1 wheel."
+      },
+      {
+        "title": "Gauges",
+        "text": "In Cockpit, fuel, tires and health show as ring gauges. Vehicle status shows only the parts you pick."
+      },
+      {
+        "title": "New move mode window",
+        "text": "Everything is in one window with pages: sections, look, colours, race and layouts. Each section's options are on its own card, with exact X, Y, width and height boxes. It comes in 12 neon themes and folds down to its bars."
+      },
+      {
+        "title": "Easier layouts",
+        "text": "Select several sections at once to group them. Ctrl+S saves into the preset you use. Load design… brings a design into the design screen, and starting presets fit every screen size."
+      },
+      {
+        "title": "Tint per section",
+        "text": "Each section has its own tint strength on a slider, in whole percent, the radar too."
+      },
+      {
+        "title": "Section borders",
+        "text": "The thin line round the Cockpit cards is now off by default. Section borders on the Look page brings it back, or each section's own Border choice on its card."
+      },
+      {
+        "title": "Overtake arrows",
+        "text": "When a driver gains or loses a place in the Standings or Nearby cars, a green or red arrow shows for a few seconds."
+      },
+      {
+        "title": "Points",
+        "text": "The Standings show the cup points in a session, and new points count up with a green glow. A new Session points section, off at first, shows the cup table."
+      },
+      {
+        "title": "Team colours",
+        "text": "In races without classes, drivers who share a clan tag get the same team colour."
+      },
+      {
+        "title": "Cleaner Cockpit lists",
+        "text": "In Nearby cars your row is marked by your yellow badge and name only; in the Standings the yellow band behind your row is now a whole row tall, with your name in its middle."
+      },
+      {
+        "title": "Standings extras",
+        "text": "Three-letter driver codes, each driver's fuel, tire wear on the compound rings, a checkered flag for drivers who finished, and a little room between classes."
+      },
+      {
+        "title": "Nearby cars",
+        "text": "In a multi-class race the leader of your class is on top, and it can use the three-letter codes too."
+      },
+      {
+        "title": "Tire change in the pits",
+        "text": "The tires now fill up over the event's real change time, and you see the seconds left of the change."
+      },
+      {
+        "title": "New banners",
+        "text": "A Fastest lap banner, the Race leader banner, and live Battle banners in the Broadcast styles."
+      },
+      {
+        "title": "Analogue clock",
+        "text": "The Clock can now be analogue."
+      },
+      {
+        "title": "Hide TSU's own HUD",
+        "text": "TurboHUD can hide the game's HUD for you in races, qualifying, special events and replays, on Windows and the Mac."
+      },
+      {
+        "title": "Start TSU with TurboHUD",
+        "text": "One shortcut starts both, and a TSU that is already running is left alone."
+      },
+      {
+        "title": "Auto director",
+        "text": "For spectating and replays, TurboHUD can turn the camera to the closest battles and round the field on its own, on Windows and the Mac."
+      },
+      {
+        "title": "Watching",
+        "text": "The watched driver can be shown at once and kept on screen, and a spectator sees the same as a driver."
+      },
+      {
+        "title": "Updates",
+        "text": "Starting a newer download while TurboHUD runs offers to update it. The installer ends on a step that shows where TurboHUD went."
+      },
+      {
+        "title": "Fixes",
+        "text": "Many smaller fixes, among them sections staying on their screen, sizes set by hand being kept, smoother bars, a faster Standings and no track map in Soccer."
+      }
+    ]
+  },
+  {
+    "version": "2026.12.05.12",
+    "date": "December 5, 2026",
+    "changes": [
+      {
+        "title": "Installs itself",
+        "text": "The first start offers to install TurboHUD, with a Start menu or app menu entry and an option to start it when you log in. Starting a new download later updates it."
+      },
+      {
+        "title": "Clean uninstall",
+        "text": "Uninstall TurboHUD… in the icon's menu removes it fully, and can remove your settings and layouts too. On Windows it is also in Settings > Apps."
+      },
+      {
+        "title": "Readable About box",
+        "text": "The About box and warning boxes are no longer white text on a light background."
+      },
+      {
+        "title": "Move mode on Hyprland",
+        "text": "No more empty windows or labels stuck in the middle of the screen in move mode."
+      },
+      {
+        "title": "Free and open source",
+        "text": "TurboHUD is now under the GPL-3.0. Anyone can read the code, and changed versions must stay open and use another name."
+      },
+      {
+        "title": "Windows warning",
+        "text": "Windows may warn you because TurboHUD is new and not signed: click More info, then Run anyway. If Smart App Control blocks it, the README on GitHub explains why."
+      }
+    ]
+  }
+]
