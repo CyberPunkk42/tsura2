@@ -21,6 +21,11 @@
 <a class="turbohud-zoom" href="{{ url }}"><img src="{{ url }}" alt="{{ alt }}"{% if not eager %} loading="lazy"{% endif %}></a>
 {% endmacro %}
 
+{# The way to CyberPunkk42's streams, at the end of the guide and the gallery #}
+{% macro streams() %}
+<p>Want to see it in motion? TurboHUD is in my race streams: {{ channel("youtube", "https://www.youtube.com/@cyberpunk_42/streams", "CyberPunkk42") }}</p>
+{% endmacro %}
+
 {# A button to someone's channel, `kind` twitch or youtube, with its logo (simpleicons.org, CC0) #}
 {% macro channel(kind, url, who) %}
 {% set name = {"twitch": "Twitch", "youtube": "YouTube"}[kind] %}
