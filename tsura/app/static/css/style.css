@@ -578,8 +578,10 @@ body>.container-fluid {
 .turbohud-sections .turbohud-zoom img { max-height: 100%; }
 .turbohud-sections figcaption p { margin: 0; }
 .turbohud-sections figcaption .turbohud-what { margin-bottom: .35rem; color: #fff; }
-.turbohud-changes { margin: 0; padding: 0; list-style: none; }
-.turbohud-changes li + li { margin-top: .85rem; }
+.turbohud-changes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.turbohud .turbohud-changes li { max-width: none; margin: 0; padding: 1rem 1.25rem; border: 1px solid var(--hud-line); border-left: 3px solid var(--hud-cyan); border-radius: .5rem; background: var(--hud-panel); }
+.turbohud .turbohud-changes h3 { margin: 0 0 .4rem; color: #d9ff00; font-size: 1.2rem; font-weight: 700; }
+.turbohud-changes p { margin: 0; color: #c4c8d1; font-size: .95rem; }
 .turbohud-jump { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
 .turbohud-shot { display: block; width: 100%; height: auto; border-radius: .5rem; }
 .turbohud-standings { max-width: 300px; margin: 0 auto; }
