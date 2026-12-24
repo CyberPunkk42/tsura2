@@ -762,6 +762,18 @@ def turbohud():
     return render_template("turbohud.html")
 
 
+@main_bp.route("/turbohud/gallery")
+def turbohud_gallery():
+    """Pictures of TurboHUD's styles, speedometers, colours and window (static page)."""
+    return render_template("turbohud_gallery.html")
+
+
+@main_bp.route("/turbohud/sections")
+def turbohud_sections():
+    """What each section of TurboHUD shows, with a picture (static page)."""
+    return render_template("turbohud_sections.html")
+
+
 @main_bp.route("/elo-heats")
 def elo_heats():
     """Tripleheat ELO leaderboard (drivers with >= 3 races)."""

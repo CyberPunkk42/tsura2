@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_turbohud.html" import head, picture with context %}
 {% block title %}TSURA | TurboHUD{% endblock %}
 {% block content %}
 {% set repo = "https://github.com/CyberPunkk42/TurboHUD" %}
@@ -6,29 +7,21 @@
 
 <div class="turbohud">
 
-<header class="turbohud-hero mb-4">
-    <h1 class="mb-3">TurboHUD</h1>
-    <p class="lead mb-4">
-        A free overlay for Turbo Sliders Unlimited. It sits on top of the running game and shows what matters while
-        you race: live standings, gaps, lap times, fuel, tires, a radar, a track map, flags and more.
-    </p>
-    <div class="d-flex flex-wrap gap-2 mb-3">
-        <a class="btn btn-danger fw-bold" href="{{ repo }}/releases/latest">Download the latest version</a>
+{% call head("TurboHUD", "A free overlay for Turbo Sliders Unlimited. It shows what matters while you race: live standings, gaps, lap times, fuel, tires, a radar, a track map, flags and more.") %}
+    <div class="d-flex flex-wrap gap-2 mt-4 mb-3">
+        <a class="btn turbohud-download" href="{{ repo }}/releases/latest">Download the latest version</a>
         <a class="btn btn-outline-light" href="#beginner">Beginner guide</a>
         <a class="btn btn-outline-light" href="#advanced">Advanced</a>
     </div>
     <p class="turbohud-muted small mb-0">
         Windows, macOS (TSU in CrossOver, Apple silicon) and Linux. Open source, made by CyberPunkk42.
     </p>
-</header>
+{% endcall %}
 
 <figure class="mb-5">
-    <a href="{{ url_for('static', filename='img/turbohud/race.webp') }}">
-        <img class="turbohud-shot" src="{{ url_for('static', filename='img/turbohud/race.webp') }}" width="2560" height="720"
-             alt="The Race layout on an ultrawide screen: standings at the left, the dash at the bottom, radar and track map">
-    </a>
-    <figcaption class="turbohud-muted small mt-2">The Race layout on an ultrawide screen, with a made-up race.
-        Every section can be moved, resized or switched off.</figcaption>
+    {{ picture("styles/turbo", "The whole HUD in the Turbo style over a race", true) }}
+    <figcaption>The Turbo style with a made-up race. Every section can be moved, resized or switched off. See the
+        <a class="turbohud-link" href="{{ url_for('main.turbohud_gallery') }}">gallery</a> for the other styles.</figcaption>
 </figure>
 
 <section id="beginner" class="mb-5" aria-labelledby="beginner-title">
@@ -128,7 +121,8 @@
                 <li>Press <kbd>Ctrl+Shift+L</kbd> for move mode. Outside a race it shows a made-up one, so you see every
                     section filled.</li>
                 <li>Drag a section to move it. Drag a corner to change its text size, or an edge to change its box.</li>
-                <li>Switch sections on and off on the <strong>Racing</strong> page. Click a name for its options.</li>
+                <li>Switch sections on and off on the <strong>Racing</strong> page. Click a name for its options. Not sure what
+                    one does? See <a class="turbohud-link" href="{{ url_for('main.turbohud_sections') }}">all sections</a>.</li>
                 <li>Pick a <strong>Style</strong> on the <strong>Look</strong> page: Classic, Broadcast, Cockpit, Minimal,
                     Broadcast Pro or Turbo.</li>
                 <li>Press <kbd>Ctrl+S</kbd> to save it into the layout in use, then <kbd>Ctrl+Shift+L</kbd> to finish.</li>
@@ -137,8 +131,7 @@
                 <strong>Screen</strong> page.</p>
         </div>
         <div class="col-lg-6">
-            <img class="turbohud-shot" src="{{ url_for('static', filename='img/turbohud/move-mode.webp') }}" width="904" height="660"
-                 loading="lazy" alt="TurboHUD's window in move mode, with the list of sections and the options of one">
+            {{ picture("window/racing", "TurboHUD's window in move mode, with the list of sections and the options of one") }}
         </div>
     </div>
 
@@ -211,8 +204,6 @@
             you touch another car.</li>
         <li><strong>Pit stop:</strong> the seconds left until fuel, tires and repairs are done.</li>
     </ul>
-    <img class="turbohud-shot mb-4" src="{{ url_for('static', filename='img/turbohud/dash.webp') }}" width="1265" height="175"
-         loading="lazy" alt="Nearby cars, speed and gear, lap times and the track map along the bottom of the screen">
 
     <h3 class="h4">Does it change the game?</h3>
     <p>No. TurboHUD only reads TSU, sends nothing to other players or servers and gives no control over the car. On Windows
@@ -235,3 +226,4 @@
 
 </div>
 {% endblock %}
+{% block extra_scripts %}<script src="{{ url_for('static', filename='js/turbohud.js') }}"></script>{% endblock %}

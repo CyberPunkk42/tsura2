@@ -3,6 +3,7 @@
 import os
 import re
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from tsura.app import create_app
@@ -19,18 +20,33 @@ class TurboHudPageTests(unittest.TestCase):
         with patch.dict(os.environ, env), patch.object(db_pool, "init_app"):
             self.client = create_app().test_client()
 
-    def test_page_links_and_pictures(self):
-        response = self.client.get("/turbohud")
-        self.assertEqual(response.status_code, 200)
-        html = response.get_data(as_text=True)
+    def test_pages_links_and_pictures(self):
+        for page in ("/turbohud", "/turbohud/gallery", "/turbohud/sections"):
+            with self.subTest(page=page):
+                response = self.client.get(page)
+                self.assertEqual(response.status_code, 200)
+                html = response.get_data(as_text=True)
+                for anchor in re.findall(r'href="#([\w-]+)"', html):
+                    self.assertIn(f'id="{anchor}"', html)
+                files = set(re.findall(r'(?:src|href)="(/static/[^"]*turbohud[^"]+)"', html))
+                self.assertGreater(len(files), 3)
+                for file in files:
+                    with self.client.get(file) as found:
+                        self.assertEqual(found.status_code, 200, file)
+
+    def test_guide_leads_to_the_download(self):
+        html = self.client.get("/turbohud").get_data(as_text=True)
         self.assertIn("https://github.com/CyberPunkk42/TurboHUD/releases/latest", html)
-        for anchor in re.findall(r'href="#([\w-]+)"', html):
-            self.assertIn(f'id="{anchor}"', html)
-        pictures = set(re.findall(r'src="(/static/img/turbohud/[^"]+)"', html))
-        self.assertEqual(len(pictures), 4)
-        for picture in pictures:
-            with self.client.get(picture) as found:
-                self.assertEqual(found.status_code, 200, picture)
+
+    def test_every_picture_is_used(self):
+        used = "".join(
+            self.client.get(page).get_data(as_text=True)
+            for page in ("/turbohud", "/turbohud/gallery", "/turbohud/sections")
+        )
+        folder = Path(__file__).resolve().parents[1] / "tsura/app/static/img/turbohud"
+        for picture in folder.rglob("*.webp"):
+            name = picture.relative_to(folder).as_posix()
+            self.assertTrue(name in used, name)
 
 
 if __name__ == "__main__":

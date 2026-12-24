@@ -1,0 +1,22 @@
+{# Shared by the TurboHUD pages: the head with the logo and the links between them, and the pictures #}
+{% macro head(title, lead) %}
+<header class="turbohud-hero mb-4">
+    <img class="turbohud-logo" src="{{ url_for('static', filename='img/turbohud/logo.webp') }}" width="400" height="400" alt="TurboHUD logo">
+    <div>
+        <h1>{{ title }}</h1>
+        <p class="lead mb-0">{{ lead }}</p>
+        {{ caller() if caller else '' }}
+    </div>
+</header>
+<nav class="turbohud-nav mb-5" aria-label="TurboHUD">
+    {% for endpoint, label in [('main.turbohud', 'Guide'), ('main.turbohud_gallery', 'Gallery'), ('main.turbohud_sections', 'Sections')] %}
+    <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} class="is-active" aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+</nav>
+{% endmacro %}
+
+{# A picture that opens larger (turbohud.js; without JavaScript the link opens the file) #}
+{% macro picture(file, alt, eager=false) %}
+{% set url = url_for('static', filename='img/turbohud/' ~ file ~ '.webp') %}
+<a class="turbohud-zoom" href="{{ url }}"><img src="{{ url }}" alt="{{ alt }}"{% if not eager %} loading="lazy"{% endif %}></a>
+{% endmacro %}

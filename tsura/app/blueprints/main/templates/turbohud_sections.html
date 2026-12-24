@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% from "_turbohud.html" import head, picture with context %}
+{% block title %}TSURA | TurboHUD sections{% endblock %}
+{% block content %}
+{% set groups = [
+    ("Timing", "timing", "Racing", [
+        ("Standings", "Every driver in race order, with gaps, tires, laps, pit stops and penalties. You choose the columns."),
+        ("Race progress", "Your lap, your place and the time left."),
+        ("Current lap", "The lap you are driving. After the line it shows the finished lap for a moment."),
+        ("My laps", "Your last and best lap, with a bar for each sector."),
+        ("Delta to best", "How far you are ahead of or behind your best lap, live."),
+        ("Delta bar", "The same as a bar: green while you gain, red while you lose."),
+    ]),
+    ("Car", "car", "Racing", [
+        ("Speed and pedals", "Speed, throttle and brake. Gear, rev lights and steering are optional."),
+        ("Vehicle status", "Fuel, tires and health in one box."),
+        ("Fuel", "Fuel left and how many laps it lasts."),
+        ("Fuel to finish", "Laps of fuel to spare. Red means you need to pit."),
+        ("Tire wear", "How much tire is left and for how many laps."),
+        ("Health", "The state of your car, and when damage slows you down."),
+        ("Pit stop", "The seconds until fuel, tires and repairs are done."),
+        ("Slipstream", "How much draft you get, and who is drafting you."),
+        ("Pedal graph", "Your throttle and brake over the last 10 seconds."),
+    ]),
+    ("Race", "race", "Racing", [
+        ("Nearby cars", "The cars around you on the track, with live gaps."),
+        ("Radar", "Cars beside you or close by. Red means alongside."),
+        ("Track map", "The track from above, with you and the cars near you."),
+        ("Lap line", "The lap as a line, with every car on it."),
+        ("Session points", "Where you stand in a cup if the race ended now."),
+        ("Blue flag", "A faster car is about to lap you. Let it by."),
+        ("Yellow flag", "An incident ahead: who, where and what happened."),
+        ("Penalties", "Shortcut and jump start penalties, with the seconds left."),
+        ("Race leader", "A banner for a new leader, the final lap and the winner."),
+        ("Fastest lap", "A banner when someone sets the fastest lap."),
+    ]),
+    ("While watching", "watching", "Racing", [
+        ("Battle", "Two cars fighting for a place, while you spectate or watch a replay."),
+        ("Watched driver", "Who the camera follows, with their place."),
+    ]),
+    ("Team and arena events", "arena", "Teams & Arena", [
+        ("Arena standings", "Standings made for arena events, with their own place and look."),
+        ("Teams", "Who plays with whom, with each player's goals or flags."),
+        ("Soccer score", "The score, the time left and who scored."),
+        ("Pitch map", "The whole pitch from above, with every car and the ball."),
+        ("Pitch close-up", "The pitch around your car, and where the ball is."),
+        ("Team score", "Capture the flag: each team's score, the round and the time left."),
+        ("Flag alerts", "Capture the flag: a flag taken, dropped or brought home."),
+        ("King of the hill", "Who is on the hill, and everyone's time on it."),
+        ("Sumo", "Who is still in, and who was just pushed out."),
+        ("Deathmatch", "Every car's health and wrecks."),
+        ("Tag", "Who is it, and who is still free."),
+        ("Arena watched driver", "The name of the driver the camera follows."),
+    ]),
+    ("Rockets and boosters", "rockets", "Teams & Arena", [
+        ("Rockets panel", "When you can boost or shoot next, and how many are left."),
+        ("Rockets dial", "The same as a ring, to put beside your speed."),
+        ("Rockets rack", "The same with a rocket for each one left."),
+        ("Rockets bar", "The same as a thin bar, to put close to your car."),
+    ]),
+    ("Clock", "clock", "Racing", [
+        ("Clock", "Your computer's time, as numbers or a round clock."),
+    ]),
+] %}
+<div class="turbohud">
+{{ head("Sections", "Every part of the HUD in a few words. Use the ones you like and leave the rest off.") }}
+
+<p>To switch a section on or off, press <kbd>Ctrl+Shift+L</kbd> and open the page named under each heading. All pictures
+    here use the Turbo style; the other five are in the
+    <a class="turbohud-link" href="{{ url_for('main.turbohud_gallery') }}">gallery</a>.</p>
+<p class="turbohud-jump mb-5">
+    {% for title, id, page, sections in groups %}<a class="turbohud-link" href="#{{ id }}">{{ title }}</a>{% endfor %}
+</p>
+
+{% for title, id, page, sections in groups %}
+<section class="mb-5" id="{{ id }}" aria-labelledby="{{ id }}-title">
+    <h2 id="{{ id }}-title">{{ title }}</h2>
+    <p class="turbohud-muted">On the <strong>{{ page }}</strong> page</p>
+    <div class="turbohud-grid turbohud-sections">
+        {% for name, text in sections %}
+        <figure>
+            {{ picture("sections/" ~ name|lower|replace(" ", "-"), name ~ " in the Turbo style") }}
+            <figcaption><h3>{{ name }}</h3>{{ text }}</figcaption>
+        </figure>
+        {% endfor %}
+    </div>
+</section>
+{% endfor %}
+
+<p>For every option, see the <a class="turbohud-link" href="https://github.com/CyberPunkk42/TurboHUD/blob/main/USER_GUIDE.md">full User Guide</a>.</p>
+</div>
+{% endblock %}
+{% block extra_scripts %}<script src="{{ url_for('static', filename='js/turbohud.js') }}"></script>{% endblock %}

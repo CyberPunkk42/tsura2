@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% from "_turbohud.html" import head, picture with context %}
+{% block title %}TSURA | TurboHUD gallery{% endblock %}
+{% block content %}
+<div class="turbohud">
+{{ head("Gallery", "Six styles, five speedometers and plenty of colours. Click a picture to see it larger.") }}
+
+<section class="mb-5" aria-labelledby="styles">
+    <h2 id="styles">Six styles</h2>
+    <p>The same race in each style. Pick one for the whole HUD on the <strong>Look</strong> page, or give single sections
+        their own and mix them.</p>
+    <div class="turbohud-grid turbohud-grid-wide">
+        {% for name, file, text in [
+            ("Classic", "classic", "TurboHUD's own look: outlined text right over the game."),
+            ("Broadcast", "broadcast", "Like a TV race graphic, with dark bars and narrow letters."),
+            ("Cockpit", "cockpit", "Like a car's dashboard, with rounded cards and ring gauges."),
+            ("Minimal", "minimal", "No boxes, just clean letters and thin lines."),
+            ("Broadcast Pro", "broadcast-pro", "A motorsport TV look with angular red and black panels."),
+            ("Turbo", "turbo", "An arcade racing dash with wide slanted numbers."),
+        ] %}
+        <figure>
+            {{ picture("styles/" ~ file, "The whole HUD in the " ~ name ~ " style", loop.index < 3) }}
+            <figcaption><h3>{{ name }}</h3>{{ text }}</figcaption>
+        </figure>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="mb-5" aria-labelledby="dials">
+    <h2 id="dials">Turbo: choose your speedometer</h2>
+    <p>The Turbo style has five. To change yours, press <kbd>Ctrl+Shift+L</kbd>, open <strong>Racing</strong>, click
+        <strong>Speed and pedals</strong> and choose one under <strong>Speedometer</strong>.</p>
+    <div class="turbohud-grid turbohud-grid-wide">
+        {% for name, text in [
+            ("Touring", "Gear dial, rev lights and your lap time. The one you start with."),
+            ("Formula", "The gear in the middle, revs and speed beside it."),
+            ("Rally", "Big gear and speed, with a rising rev bar."),
+            ("Hypercar", "A half-round rev counter around the gear."),
+            ("Virtual", "Two round dials, for speed and revs."),
+        ] %}
+        <figure>
+            {{ picture("dials/" ~ name|lower, "The " ~ name ~ " speedometer") }}
+            <figcaption><h3>{{ name }}</h3>{{ text }}</figcaption>
+        </figure>
+        {% endfor %}
+        <figure>
+            {{ picture("dials/hypercar-clear", "The Hypercar speedometer without a background") }}
+            <figcaption><h3>Without a background</h3>Set <strong>Tint %</strong> to 0. All but Touring lose their panel completely.</figcaption>
+        </figure>
+    </div>
+    <h3 class="mt-4">Dial colours</h3>
+    <p>Each speedometer comes in ready-made colours, or in two of your own.</p>
+    <div class="turbohud-grid">
+        {% for name in ["Acid", "Ice", "Neon"] %}
+        <figure>
+            {{ picture("dials/hypercar-" ~ name|lower, "The Hypercar speedometer in the " ~ name ~ " colours") }}
+            <figcaption>{{ name }}</figcaption>
+        </figure>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="mb-5" aria-labelledby="colours">
+    <h2 id="colours">Colours and extras</h2>
+    <p>Every style but Classic has ready-made palettes. These are six of Turbo's.</p>
+    <div class="turbohud-grid mb-4">
+        {% for name in ["As made", "Papaya", "Hot pink", "Racing green", "Deep blue", "Ultraviolet"] %}
+        <figure>
+            {{ picture("options/palette-" ~ name|lower|replace(" ", "-"), "A banner in the " ~ name ~ " palette") }}
+            <figcaption>{{ name }}</figcaption>
+        </figure>
+        {% endfor %}
+    </div>
+    <div class="turbohud-grid turbohud-grid-wide">
+        <figure>
+            {{ picture("options/colour-blind", "Vehicle status in blue and yellow") }}
+            <figcaption><h3>Colour-blind friendly</h3>Blue and yellow instead of green and red, for all sections or only some.</figcaption>
+        </figure>
+        <figure>
+            <div class="turbohud-stack">
+                {{ picture("options/tint-0", "My laps without a background") }}
+                {{ picture("options/tint-100", "My laps with a solid background") }}
+            </div>
+            <figcaption><h3>Tint</h3>Make the background of any section clear, solid or anything between.</figcaption>
+        </figure>
+        <figure>
+            {{ picture("options/pit-strip", "The pit stop as a wide strip") }}
+            <figcaption><h3>Pit stop as a strip</h3>In Turbo it can be a large card or this low strip.</figcaption>
+        </figure>
+        <figure>
+            {{ picture("options/gauges-stacked", "Four ring gauges one above the other") }}
+            <figcaption><h3>Stacked gauges</h3>In Cockpit the gauges can stand side by side or one above the other.</figcaption>
+        </figure>
+    </div>
+</section>
+
+<section class="mb-5" aria-labelledby="window">
+    <h2 id="window">TurboHUD's window</h2>
+    <p>Press <kbd>Ctrl+Shift+L</kbd> to open it. You set everything here, a page for each topic.</p>
+    <div class="turbohud-grid turbohud-grid-wide">
+        {% for name, file, text in [
+            ("Racing", "racing", "Switch race sections on and off. Click a name to see its options on the right."),
+            ("Teams & Arena", "teams-arena", "The same for team and arena events, such as Soccer and Sumo."),
+            ("Look", "look", "The style, font and size of the whole HUD."),
+            ("Colours", "colours", "Palettes, your own colours and colour-blind friendly colours."),
+            ("General", "general", "Names above the cars, cameras, auto director, controller rumble and more."),
+            ("Layouts", "layouts", "Save your HUDs and choose which one loads for each kind of event."),
+            ("Screen", "screen", "Move the HUD to another monitor, or share a layout as a file."),
+            ("Theme", "theme", "Twelve neon colour themes for this window."),
+        ] %}
+        <figure>
+            {{ picture("window/" ~ file, "The " ~ name ~ " page of TurboHUD's window") }}
+            <figcaption><h3>{{ name }}</h3>{{ text }}</figcaption>
+        </figure>
+        {% endfor %}
+    </div>
+</section>
+
+<p>Want to know what each part of the HUD shows? See all <a class="turbohud-link" href="{{ url_for('main.turbohud_sections') }}">sections</a>.</p>
+</div>
+{% endblock %}
+{% block extra_scripts %}<script src="{{ url_for('static', filename='js/turbohud.js') }}"></script>{% endblock %}
