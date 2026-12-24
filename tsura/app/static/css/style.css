@@ -544,3 +544,24 @@ body>.container-fluid {
     .calendar-event-info { grid-column: 2; }
     .calendar-event-info h3 { font-size: 1.1rem; }
 }
+
+/* TurboHUD guide */
+.turbohud { max-width: 1200px; margin: 0 auto; line-height: 1.6; }
+.turbohud [id] { scroll-margin-top: 1rem; }
+.turbohud p, .turbohud li { max-width: 75ch; }
+.turbohud li + li { margin-top: .35rem; }
+.turbohud h3 { margin-top: 1.75rem; }
+.turbohud-hero { padding: 1.5rem 0 .5rem; }
+.turbohud-muted { color: #c4c8d1; }
+.turbohud-shot { display: block; width: 100%; height: auto; border: 1px solid #4c4d59; border-radius: .5rem; }
+.turbohud-standings { max-width: 300px; margin: 0 auto; }
+.turbohud-card { height: 100%; padding: 1.1rem 1.25rem; border: 1px solid #4c4d59; border-radius: .5rem; background: #20222d; }
+.turbohud-card ol { padding-left: 1.2rem; }
+.turbohud-details { padding: .8rem 1.1rem; border: 1px solid #4c4d59; border-radius: .5rem; }
+.turbohud-details summary { cursor: pointer; font-weight: 700; }
+.turbohud-details[open] summary { margin-bottom: .75rem; }
+.turbohud-keys { max-width: 46rem; }
+.turbohud-keys td:first-child { white-space: nowrap; }
+.turbohud code { color: #ffcd61; overflow-wrap: anywhere; }
+.turbohud kbd { border: 1px solid #5a5d68; background: #2b2d3a; color: #fff; }
+.turbohud-link { color: #ff8b7f; }

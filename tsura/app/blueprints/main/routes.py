@@ -756,6 +756,12 @@ def topdown():
 # --------------------------------------------------------------------------- #
 #  ELO HEATS                                                                  #
 # --------------------------------------------------------------------------- #
+@main_bp.route("/turbohud")
+def turbohud():
+    """Guide to TurboHUD, the free HUD overlay for TSU (static page, no database)."""
+    return render_template("turbohud.html")
+
+
 @main_bp.route("/elo-heats")
 def elo_heats():
     """Tripleheat ELO leaderboard (drivers with >= 3 races)."""

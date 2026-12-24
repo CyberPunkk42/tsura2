@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% block title %}TSURA | TurboHUD{% endblock %}
+{% block content %}
+{% set repo = "https://github.com/CyberPunkk42/TurboHUD" %}
+{% set guide = repo ~ "/blob/main/USER_GUIDE.md" %}
+
+<div class="turbohud">
+
+<header class="turbohud-hero mb-4">
+    <h1 class="mb-3">TurboHUD</h1>
+    <p class="lead mb-4">
+        A free overlay for Turbo Sliders Unlimited. It sits on top of the running game and shows what matters while
+        you race: live standings, gaps, lap times, fuel, tires, a radar, a track map, flags and more.
+    </p>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <a class="btn btn-danger fw-bold" href="{{ repo }}/releases/latest">Download the latest version</a>
+        <a class="btn btn-outline-light" href="#beginner">Beginner guide</a>
+        <a class="btn btn-outline-light" href="#advanced">Advanced</a>
+    </div>
+    <p class="turbohud-muted small mb-0">
+        Windows, macOS (TSU in CrossOver, Apple silicon) and Linux. Open source, made by CyberPunkk42.
+    </p>
+</header>
+
+<figure class="mb-5">
+    <a href="{{ url_for('static', filename='img/turbohud/race.webp') }}">
+        <img class="turbohud-shot" src="{{ url_for('static', filename='img/turbohud/race.webp') }}" width="2560" height="720"
+             alt="The Race layout on an ultrawide screen: standings at the left, the dash at the bottom, radar and track map">
+    </a>
+    <figcaption class="turbohud-muted small mt-2">The Race layout on an ultrawide screen, with a made-up race.
+        Every section can be moved, resized or switched off.</figcaption>
+</figure>
+
+<section id="beginner" class="mb-5" aria-labelledby="beginner-title">
+    <h2 id="beginner-title" class="mb-4">Beginner guide</h2>
+
+    <h3 class="h4">1. Install it</h3>
+    <div class="row g-3 mb-3">
+        <div class="col-lg-4"><div class="turbohud-card">
+            <h4 class="h6">Windows</h4>
+            <ol class="mb-0">
+                <li>Download the <code>windows-x64.zip</code>.</li>
+                <li>Right-click it and choose <strong>Extract All</strong>. It does not start from inside the ZIP.</li>
+                <li>Open the folder and double-click <code>TurboHUD.exe</code>.</li>
+            </ol>
+        </div></div>
+        <div class="col-lg-4"><div class="turbohud-card">
+            <h4 class="h6">macOS</h4>
+            <ol class="mb-0">
+                <li>Download the <code>macos-arm64.dmg</code> and open it.</li>
+                <li>Drag <code>TurboHUD.app</code> onto <strong>Applications</strong> and start it.</li>
+                <li>If macOS could not verify it: <strong>Done</strong>, then <strong>System Settings &gt; Privacy &amp;
+                    Security &gt; Open Anyway</strong>.</li>
+            </ol>
+        </div></div>
+        <div class="col-lg-4"><div class="turbohud-card">
+            <h4 class="h6">Linux</h4>
+            <ol class="mb-0">
+                <li>Download the <code>linux-x64.tar.gz</code>, unpack it and start <code>TurboHUD</code>.</li>
+                <li>Copy the line the install window shows.</li>
+                <li>Paste it into TSU's <strong>Launch Options</strong> in Steam. Live race data needs it.</li>
+            </ol>
+        </div></div>
+    </div>
+    <p>The first start opens an install window. <strong>Install</strong> adds TurboHUD to your Start menu or app menu, and
+        can start TSU together with it. <strong>Run from here</strong> skips installing.</p>
+
+    <details class="turbohud-details mb-4">
+        <summary>Windows warns about it or blocks it</summary>
+        <p>TurboHUD is not signed with a paid certificate, so Windows does not know it yet.</p>
+        <ul class="mb-0">
+            <li><strong>&ldquo;Windows protected your PC&rdquo;:</strong> click <strong>More info</strong>, then
+                <strong>Run anyway</strong>.</li>
+            <li><strong>&ldquo;Smart App Control blocked a file&rdquo;:</strong> there is no exception for single apps.
+                TurboHUD only runs with Smart App Control off. That setting is for the whole PC, and on older Windows 11
+                versions it cannot be turned on again without reinstalling Windows, so decide for yourself.</li>
+        </ul>
+    </details>
+
+    <h3 class="h4">2. Start a race</h3>
+    <p>TurboHUD has no window of its own. Look for its speedometer icon in the notification area (Windows, maybe behind
+        the <strong>^</strong> arrow), the menu bar (Mac) or the tray (Linux). Then start TSU and join a race: the sections
+        appear when the cars stand on the grid. Online, that can take about 10 seconds.</p>
+    <p class="mb-4">Nothing there? Rest the pointer on the icon. It says what TurboHUD is waiting for.</p>
+
+    <h3 class="h4">3. Make it yours</h3>
+    <div class="row g-4 align-items-start mb-4">
+        <div class="col-lg-6">
+            <ol>
+                <li>Press <kbd>Ctrl+Shift+L</kbd> for move mode. Outside a race it shows a made-up one, so you see every
+                    section filled.</li>
+                <li>Drag a section to move it. Drag a corner to change its text size, or an edge to change its box.</li>
+                <li>Switch sections on and off on the <strong>Racing</strong> page. Click a name for its options.</li>
+                <li>Pick a <strong>Style</strong> on the <strong>Look</strong> page: Classic, Broadcast, Cockpit, Minimal,
+                    Broadcast Pro or Turbo.</li>
+                <li>Press <kbd>Ctrl+S</kbd> to save it into the layout in use, then <kbd>Ctrl+Shift+L</kbd> to finish.</li>
+            </ol>
+            <p class="mb-0">HUD on the wrong monitor? Change <strong>Show the HUD on</strong> on the
+                <strong>Screen</strong> page.</p>
+        </div>
+        <div class="col-lg-6">
+            <img class="turbohud-shot" src="{{ url_for('static', filename='img/turbohud/move-mode.webp') }}" width="904" height="660"
+                 loading="lazy" alt="TurboHUD's window in move mode, with the list of sections and the options of one">
+        </div>
+    </div>
+
+    <h3 class="h4">Shortcuts</h3>
+    <div class="table-responsive">
+        <table class="table table-dark align-middle turbohud-keys">
+            <thead><tr><th data-nosort>Keys</th><th data-nosort>What they do</th></tr></thead>
+            <tbody>
+                <tr><td><kbd>Ctrl+Shift+L</kbd></td><td>Move mode on or off</td></tr>
+                <tr><td><kbd>Ctrl+Shift+1</kbd> to <kbd>9</kbd>, <kbd>0</kbd></td><td>Load the layout with that key</td></tr>
+                <tr><td><kbd>Ctrl+Shift+S</kbd></td><td>Narrow standings on or off</td></tr>
+                <tr><td><kbd>Ctrl+Shift+D</kbd></td><td>Auto director on or off (Windows and Mac)</td></tr>
+                <tr><td><kbd>Ctrl+Shift+Q</kbd></td><td>Quit TurboHUD</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="turbohud-muted small">They work on Windows, the Mac and Hyprland. On other Linux desktops, use the icon's menu.
+        If <kbd>Ctrl+Shift+L</kbd> does nothing on Windows, AMD's Adrenalin software may have taken it: use
+        <kbd>Ctrl+Shift+F12</kbd>.</p>
+</section>
+
+<section id="advanced" class="mb-5" aria-labelledby="advanced-title">
+    <h2 id="advanced-title" class="mb-4">Advanced</h2>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+            <h3 class="h4">A layout for each kind of event</h3>
+            <p>Keep as many layouts as you like. On the <strong>Layouts</strong> page you choose which one loads by itself for
+                a race, team race, rally, hotlapping, Soccer, Sumo, capture the flag and the other arena events, with a
+                separate choice for driving and for watching. Two controller buttons can step through the ones you tick as
+                <strong>Reachable</strong>.</p>
+
+            <h3 class="h4">Mix styles, fonts and colours</h3>
+            <p>Each section can have its own style, font, border and tint, or follow the global one. <strong>Add
+                font&hellip;</strong> takes your own <code>.ttf</code> or <code>.otf</code> file. The <strong>Colours</strong>
+                page has palettes, your own accent colour and colour-blind friendly colours.</p>
+
+            <h3 class="h4">Classes and teams</h3>
+            <p>Put a class code such as <code>[GT3]</code> in your clan tag in TSU. With two or more classes in a race, the
+                standings are grouped by class. In team events they follow TSU's own teams and colours.</p>
+
+            <h3 class="h4">Arena events</h3>
+            <p>The <strong>Teams &amp; Arena</strong> page has sections made for them, such as the Soccer score and pitch map,
+                capture the flag alerts, King of the hill, Sumo, Deathmatch, Tag and rockets. Most are off at first.</p>
+
+            <h3 class="h4">Share a layout</h3>
+            <p class="mb-0"><strong>Export&hellip;</strong> and <strong>Import&hellip;</strong> on the <strong>Screen</strong>
+                page save and load a layout file. It holds nothing personal. Fonts you added yourself are not in it, so send
+                those along.</p>
+        </div>
+        <div class="col-lg-4">
+            <img class="turbohud-shot turbohud-standings" src="{{ url_for('static', filename='img/turbohud/standings.webp') }}"
+                 width="300" height="585" loading="lazy" alt="Standings of a race with two classes, with gaps, tires and last laps">
+        </div>
+    </div>
+
+    <h3 class="h4">Watching, streaming and race control</h3>
+    <ul>
+        <li><strong>Auto director</strong> (Windows and Mac): while you spectate or watch a replay, the camera goes to the
+            closest battles by itself. <kbd>Ctrl+Shift+D</kbd> switches it.</li>
+        <li><strong>Banners</strong> for battles, the driver being watched, a new leader, the fastest lap and the winner.</li>
+        <li><strong>Recording</strong> and <strong>Spectator/RD</strong> layouts are ready from the first start.</li>
+        <li><strong>Session points</strong> shows a cup's points as they stand live, by the host's own points table.</li>
+    </ul>
+
+    <h3 class="h4">More for driving</h3>
+    <ul>
+        <li><strong>Names above the cars</strong> (Windows and Mac), as full names or three-letter codes.</li>
+        <li><strong>Controller rumble</strong> on curbs and terrain, and on Windows and Mac also when
+            you touch another car.</li>
+        <li><strong>Pit stop:</strong> the seconds left until fuel, tires and repairs are done.</li>
+    </ul>
+    <img class="turbohud-shot mb-4" src="{{ url_for('static', filename='img/turbohud/dash.webp') }}" width="1265" height="175"
+         loading="lazy" alt="Nearby cars, speed and gear, lap times and the track map along the bottom of the screen">
+
+    <h3 class="h4">Does it change the game?</h3>
+    <p>No. TurboHUD only reads TSU, sends nothing to other players or servers and gives no control over the car. On Windows
+        and the Mac it can press a few TSU keys for you, for example to hide TSU's own HUD or to change the camera while you
+        watch. These are options you can turn off.</p>
+
+    <h3 class="h4">Something wrong?</h3>
+    <p>Open an <a class="turbohud-link" href="{{ repo }}/issues">issue on GitHub</a> with what you did and what you saw, and
+        attach <code>turbohud.log</code>. Copy the log right away, as the next start replaces it, and look through it first:
+        it can hold player and folder names. It is in:</p>
+    <ul class="mb-4">
+        <li>Windows: <code>%APPDATA%\TurboHUD</code></li>
+        <li>macOS: <code>~/Library/Application Support/TurboHUD</code></li>
+        <li>Linux: <code>~/.config/TurboHUD</code></li>
+    </ul>
+
+    <p class="mb-0">Every section, button and option is explained in the
+        <a class="turbohud-link" href="{{ guide }}">full User Guide</a>.</p>
+</section>
+
+</div>
+{% endblock %}
