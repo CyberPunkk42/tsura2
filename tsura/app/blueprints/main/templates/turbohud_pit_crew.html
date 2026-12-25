@@ -6,12 +6,12 @@
 {% macro traits(words) %}
 <ul class="turbohud-traits">{% for word in words %}<li>{{ word }}</li>{% endfor %}</ul>
 {% endmacro %}
-{# People as (name, countries as (code, name), their Twitch channel or none) #}
+{# People as (name, countries as (code, name), their channel as (twitch or youtube, address) or none) #}
 {% macro names(people) %}
 <ul class="turbohud-names">
-    {% for name, countries, twitch in people %}
+    {% for name, countries, place in people %}
     <li>{% for code, country in countries %}{{ flag(code, country) }} {% endfor %}{{ name }}
-        {% if twitch %}{{ channel("twitch", "https://www.twitch.tv/" ~ twitch, name) }}{% endif %}</li>
+        {% if place %}{{ channel(place[0], place[1], name) }}{% endif %}</li>
     {% endfor %}
 </ul>
 {% endmacro %}
@@ -81,8 +81,8 @@
     <p>These drivers used TurboHUD where it counts: in live events and on stream. Their feedback, their reactions in the
     moment and their ideas made it easier and nicer to use.</p>
     {{ names([
-        ("Igiava", [("ru", "Russia")], "igiava"),
-        ("McVizn", [("de", "Germany")], "mcvizn"),
+        ("Igiava", [("ru", "Russia")], ("twitch", "https://www.twitch.tv/igiava")),
+        ("McVizn", [("de", "Germany")], ("twitch", "https://www.twitch.tv/mcvizn")),
         ("Shyguy1001", [("au", "Australia")], none),
         ("Stealth", [("br", "Brazil"), ("pt", "Portugal")], none),
         ("Whiplash", [("ba", "Bosnia and Herzegovina")], none),
@@ -105,8 +105,8 @@
     </article>
     <p>And two more who do a lot for the community:</p>
     {{ names([
-        ("JBence", [("hu", "Hungary")], none),
-        ("Palladean", [("de", "Germany")], none),
+        ("JBence", [("hu", "Hungary")], ("youtube", "https://www.youtube.com/@F1Visualized/videos")),
+        ("Palladean", [("de", "Germany")], ("twitch", "https://www.twitch.tv/palladean")),
     ]) }}
 </section>
 
