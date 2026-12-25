@@ -605,6 +605,8 @@ body>.container-fluid {
 .turbohud-channel svg { width: 1.1em; height: 1.1em; fill: currentColor; }
 .turbohud-twitch { background: #9146ff; }
 .turbohud-twitch:hover { background: #772ce8; }
+.turbohud-steam { background: #2a475e; }
+.turbohud-steam:hover { background: #3b6384; }
 .turbohud-youtube { background: #d90000; }
 .turbohud-youtube:hover { background: #b00000; }
 .turbohud-jump { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
