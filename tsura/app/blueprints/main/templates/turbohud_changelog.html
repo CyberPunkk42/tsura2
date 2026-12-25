@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_turbohud.html" import head with context %}
+{% block title %}TSURA | TurboHUD changelog{% endblock %}
+{% block content %}
+{# The releases are in turbohud_releases.json, the newest first: add a new one at its top. #}
+{% macro changes(release) %}
+<ul class="turbohud-changes">
+    {% for change in release.changes %}
+    <li>
+        <h3>{{ change.title }}</h3>
+        <p>{{ change.text }}</p>
+    </li>
+    {% endfor %}
+</ul>
+{% endmacro %}
+<div class="turbohud">
+{{ head("Changelog", "What is new in each release of TurboHUD, the latest on top.") }}
+
+{% set latest = releases[0] %}
+<section class="mb-5" aria-labelledby="latest">
+    <h2 id="latest" class="mb-1">{{ latest.version }}</h2>
+    <p class="turbohud-muted">Latest release, {{ latest.date }}</p>
+    {{ changes(latest) }}
+    <a class="btn turbohud-download mt-3" href="https://github.com/CyberPunkk42/TurboHUD/releases/latest">Download the latest version</a>
+</section>
+
+<section class="mb-5" aria-labelledby="earlier">
+    <h2 id="earlier">Earlier releases</h2>
+    <p>Some names have changed since: presets, for example, are now called layouts.</p>
+    {% for release in releases[1:] %}
+    <details class="turbohud-details mb-3">
+        <summary>{{ release.version }} <span class="turbohud-muted fw-normal ms-2">{{ release.date }}</span></summary>
+        {{ changes(release) }}
+    </details>
+    {% endfor %}
+</section>
+</div>
+{% endblock %}

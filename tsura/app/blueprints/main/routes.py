@@ -756,6 +756,39 @@ def topdown():
 # --------------------------------------------------------------------------- #
 #  ELO HEATS                                                                  #
 # --------------------------------------------------------------------------- #
+@main_bp.route("/turbohud")
+def turbohud():
+    """Guide to TurboHUD, the free HUD overlay for TSU (static page, no database)."""
+    return render_template("turbohud.html")
+
+
+@main_bp.route("/turbohud/gallery")
+def turbohud_gallery():
+    """Pictures of TurboHUD's styles, speedometers, colours and window (static page)."""
+    return render_template("turbohud_gallery.html")
+
+
+@main_bp.route("/turbohud/sections")
+def turbohud_sections():
+    """What each section of TurboHUD shows, with a picture (static page)."""
+    return render_template("turbohud_sections.html")
+
+
+@main_bp.route("/turbohud/changelog")
+def turbohud_changelog():
+    """TurboHUD's releases, newest first (turbohud_releases.json, no database)."""
+    path = os.path.join(os.path.dirname(__file__), "turbohud_releases.json")
+    with open(path, encoding="utf-8") as file:
+        releases = json.load(file)
+    return render_template("turbohud_changelog.html", releases=releases)
+
+
+@main_bp.route("/turbohud/pit-crew")
+def turbohud_pit_crew():
+    """The people who helped make TurboHUD (static page)."""
+    return render_template("turbohud_pit_crew.html")
+
+
 @main_bp.route("/elo-heats")
 def elo_heats():
     """Tripleheat ELO leaderboard (drivers with >= 3 races)."""

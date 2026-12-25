@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% from "_turbohud.html" import channel, head, picture with context %}
+{% block title %}TSURA | TurboHUD contributors{% endblock %}
+{% block content %}
+{% macro flag(code, country) %}<span class="fi fi-{{ code }}" role="img" aria-label="{{ country }}" title="{{ country }}"></span>{% endmacro %}
+{% macro traits(words) %}
+<ul class="turbohud-traits">{% for word in words %}<li>{{ word }}</li>{% endfor %}</ul>
+{% endmacro %}
+{# People as (name, countries as (code, name), their channel as (twitch or youtube, address) or none) #}
+{% macro names(people) %}
+<ul class="turbohud-names">
+    {% for name, countries, place in people %}
+    <li>{% for code, country in countries %}{{ flag(code, country) }} {% endfor %}{{ name }}
+        {% if place %}{{ channel(place[0], place[1], name) }}{% endif %}</li>
+    {% endfor %}
+</ul>
+{% endmacro %}
+{# A picture of the collage, as wide in its row as its shape (width / height) asks for #}
+{% macro tile(file, name, shape) %}<div style="flex: {{ shape }} 1 0">{{ picture(file, name) }}</div>{% endmacro %}
+<div class="turbohud">
+{{ head("Contributors", "One person builds TurboHUD, but nobody wins without a pit crew. This is mine.") }}
+
+<section class="turbohud-note mb-5" aria-label="A word of thanks">
+    <p>TurboHUD would not be what it is today without the people on this page. They used it, tested it, told me what
+    they thought of it, and kept coming back with ideas.</p>
+    <p>Thank you, all of you. TurboHUD is a good part yours too.</p>
+</section>
+
+<section class="mb-5" aria-labelledby="crew">
+    <h2 id="crew">The pit crew</h2>
+    <article class="turbohud-member">
+        <h3>Juanen {{ flag("es", "Spain") }}</h3>
+        <p class="turbohud-role">Chief Mac Tester &amp; Night Shift</p>
+        {{ traits(["Passionate", "Honest", "Direct", "Full of ideas"]) }}
+        <div class="turbohud-story">
+            <p>If TurboHUD feels at home on a Mac, that is largely thanks to Juanen. He has tested it on macOS since the early
+            versions, and he tells you straight what works and what doesn't. That is exactly what a project like this needs.</p>
+            <p>Then there are the ideas. Design, new features, small details: he always had another one. Even after midnight he
+            was still there, testing and thinking about what could be better. You can't ask for more than that.</p>
+        </div>
+        <h4>One picture wouldn't do</h4>
+        <p class="turbohud-muted">His feedback, reports and ideas went into the HUD as a whole, so here is a whole wall of it.</p>
+        <div class="turbohud-collage">
+            {{ tile("sections/standings", "Standings", 0.86) }}
+            <div class="turbohud-rows">
+                <div>{{ tile("dials/touring", "Speed and pedals", 3.31) }}</div>
+                <div>
+                    {{ tile("sections/vehicle-status", "Vehicle status", 1.71) }}
+                    {{ tile("sections/radar", "Radar", 1) }}
+                    {{ tile("sections/track-map", "Track map", 1) }}
+                </div>
+                <div>
+                    {{ tile("sections/nearby-cars", "Nearby cars", 1.67) }}
+                    {{ tile("sections/pit-stop", "Pit stop", 0.95) }}
+                    {{ tile("sections/my-laps", "My laps", 2.01) }}
+                </div>
+                <div>
+                    {{ tile("sections/blue-flag", "Blue flag", 3.99) }}
+                    {{ tile("sections/fastest-lap", "Fastest lap", 4) }}
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <article class="turbohud-member turbohud-beside">
+        <div>
+            <h3>Dremet {{ flag("de", "Germany") }}</h3>
+            <p class="turbohud-role">Two-System Tester &amp; Track Owner</p>
+            {{ traits(["No nonsense", "Methodical", "Rational", "Spontaneous", "Down to earth"]) }}
+            <p>Dremet tests on both Windows and macOS, which is worth gold when something works on one and not on the other.
+            His feedback is direct and thought through, and it comes with design ideas and suggestions.</p>
+            <p>He also runs tsura.org, and it was his idea to give TurboHUD a home here. Not everyone hands you the keys to a
+            part of their own site. These pages exist because he did.</p>
+        </div>
+        {{ picture("styles/turbo", "The whole HUD in the Turbo style") }}
+    </article>
+</section>
+
+<section class="mb-5" aria-labelledby="trackside">
+    <h2 id="trackside">The trackside crew</h2>
+    <p>These drivers used TurboHUD where it counts: in live events and on stream. Their feedback, their reactions in the
+    moment and their ideas made it easier and nicer to use.</p>
+    {{ traits(["Honest", "Passionate"]) }}
+    {{ names([
+        ("Igiava", [("ru", "Russia")], ("twitch", "https://www.twitch.tv/igiava")),
+        ("McVizn", [("de", "Germany")], ("twitch", "https://www.twitch.tv/mcvizn")),
+        ("Shyguy1001", [("au", "Australia")], none),
+        ("Stealth", [("br", "Brazil"), ("pt", "Portugal")], none),
+        ("Whiplash", [("ba", "Bosnia and Herzegovina")], none),
+    ]) }}
+    <div class="turbohud-note">
+        <h3>They keep the races coming</h3>
+        <p><strong>McVizn</strong>, <strong>Igiava</strong> &amp; <strong>Juanen</strong>, as well as a few others, among them
+        <strong>JBence</strong> and <strong>Palladean</strong>, create a lot of the events in Turbo Sliders Unlimited. That is a lot of
+        work the rest of us simply get to enjoy, and it makes them a valuable asset to the whole community.</p>
+    </div>
+</section>
+
+<section class="mb-5" aria-labelledby="mentions">
+    <h2 id="mentions">Honourable mentions</h2>
+    <article class="turbohud-member">
+        <h3>Ande {{ flag("fi", "Finland") }}</h3>
+        <p class="turbohud-role">Developer of Turbo Sliders Unlimited</p>
+        <p>No game, no HUD. Ande made Turbo Sliders Unlimited, which made all of this possible, and gave the TurboHUD
+        project the green light. Thank you for the game, and for the trust.</p>
+        <p class="mb-0">Not racing yet? {{ channel("steam", "https://store.steampowered.com/app/1478340/Turbo_Sliders_Unlimited/", "Turbo Sliders Unlimited", "Turbo Sliders Unlimited on Steam") }}</p>
+    </article>
+    <p>And two more of the people behind the events:</p>
+    {{ names([
+        ("JBence", [("hu", "Hungary")], ("youtube", "https://www.youtube.com/@F1Visualized/videos")),
+        ("Palladean", [("de", "Germany")], ("twitch", "https://www.twitch.tv/palladean")),
+    ]) }}
+</section>
+
+<section class="turbohud-note mb-5" aria-labelledby="everyone">
+    <h2 id="everyone">And everyone else</h2>
+    <p>I can't mention everybody, and I have surely forgotten a few. To you I simply want to say: thank you. You all are the
+    reason why I did this.</p>
+    <p>This is the best community I have come across in the last few years, and TurboHUD is my way of giving something back.</p>
+    <p class="turbohud-signed">CyberPunkk42</p>
+</section>
+
+<section class="mb-5" aria-labelledby="join">
+    <h2 id="join">Want to join the crew?</h2>
+    <div class="turbohud-card">
+        <p>There is no application form. Race with TurboHUD, and when something bothers you or an idea comes up,
+        tell me. The small things help just as much as the big ones.</p>
+        <a class="btn turbohud-download" href="https://github.com/CyberPunkk42/TurboHUD/issues">Share an idea or a problem</a>
+    </div>
+</section>
+</div>
+{% endblock %}
+{% block extra_scripts %}<script src="{{ url_for('static', filename='js/turbohud.js') }}"></script>{% endblock %}
