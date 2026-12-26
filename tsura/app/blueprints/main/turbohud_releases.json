@@ -12,8 +12,8 @@
         "text": "TurboHUD's own window could now and then show an error or crash. The cause is fixed."
       },
       {
-        "title": "Rumble on long straights",
-        "text": "It no longer stops when you hold the throttle for a long time without steering much. If it still cuts off now and then, send me your log right after: it now says why."
+        "title": "Rumble after long straights",
+        "text": "Curbs and terrain rumble as before, and a straight itself does not. But after a long time on the throttle without much steering, the next curb or terrain could stay without rumble. That is fixed. If it still cuts off now and then, send me your log right after: it now says why."
       },
       {
         "title": "Delta bar",
