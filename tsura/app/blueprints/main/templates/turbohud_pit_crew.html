@@ -3,9 +3,6 @@
 {% block title %}TSURA | TurboHUD contributors{% endblock %}
 {% block content %}
 {% macro flag(code, country) %}<span class="fi fi-{{ code }}" role="img" aria-label="{{ country }}" title="{{ country }}"></span>{% endmacro %}
-{% macro traits(words) %}
-<ul class="turbohud-traits">{% for word in words %}<li>{{ word }}</li>{% endfor %}</ul>
-{% endmacro %}
 {# People as (name, countries as (code, name), their channel as (twitch or youtube, address) or none) #}
 {% macro names(people) %}
 <ul class="turbohud-names">
@@ -78,7 +75,6 @@
     <h2 id="trackside">The trackside crew</h2>
     <p>These drivers used TurboHUD where it counts: in live events and on stream. Their feedback, their reactions in the
     moment and their ideas made it easier and nicer to use.</p>
-    {{ traits(["Honest", "Passionate"]) }}
     {{ names([
         ("Igiava", [("ru", "Russia")], ("twitch", "https://www.twitch.tv/igiava")),
         ("McVizn", [("de", "Germany")], ("twitch", "https://www.twitch.tv/mcvizn")),
